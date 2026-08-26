@@ -60,7 +60,7 @@ describe("production compliance guard", () => {
   it("keeps CA and OR individual licenses distinct from entity authority", () => {
     const profiles = getComplianceProfiles({});
     expect(profiles.find((profile) => profile.state === "CA")).toMatchObject({ individualLicense: "4488090", entityLicense: undefined });
-    expect(profiles.find((profile) => profile.state === "WA")).toMatchObject({ entityLicense: "1373256", individualLicense: "1363896" });
+    expect(profiles.find((profile) => profile.state === "WA")).toMatchObject({ entityLicense: "1373256", individualLicense: "1363896", authorityApproved: true });
     expect(profiles.find((profile) => profile.state === "OR")).toMatchObject({ individualLicense: "21656526", entityLicense: undefined });
     expect(profiles.find((profile) => profile.state === "CA")?.availability).toBe("unavailable");
     expect(profiles.find((profile) => profile.state === "OR")?.availability).toBe("unavailable");

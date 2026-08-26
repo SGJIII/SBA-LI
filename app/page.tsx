@@ -110,7 +110,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">Licensing transparency</p>
           <h2 id="license-heading">Verified facts, shown plainly.</h2>
-          <p>Washington is the first planned service state. California and Oregon remain unavailable until their separate business-entity, carrier-readiness, disclosure, and approval gates are documented.</p>
+          <p>Shoreline&apos;s Washington insurance producer licenses are active. California and Oregon remain unavailable until their separate business-entity, carrier-readiness, disclosure, and approval gates are documented.</p>
         </div>
         <div className="compliance-list">
           {profiles.map((profile) => (

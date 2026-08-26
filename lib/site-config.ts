@@ -79,10 +79,10 @@ export function getComplianceProfiles(env: Env = process.env): ComplianceProfile
       individualLicense: "1363896",
       domicile: "Washington",
       principalPlaceOfBusiness: address,
-      authorityApproved: env.WA_AUTHORITY_APPROVED === "true",
+      authorityApproved: true,
       appointmentApproved: env.WA_APPOINTMENT_APPROVED === "true",
       reviewedAt: REVIEWED_AT,
-      disclosure: "Washington insurance producer: Shoreline Brokerage Services LLC, entity license 1373256; Samuel G. Johnson, individual license 1363896.",
+      disclosure: "Active Washington insurance producer licenses: Shoreline Brokerage Services LLC, entity license 1373256; Samuel G. Johnson, individual license 1363896. Carrier and product access are confirmed case by case.",
     },
     {
       state: "OR",

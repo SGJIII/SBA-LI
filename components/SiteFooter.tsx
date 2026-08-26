@@ -27,7 +27,7 @@ export function SiteFooter() {
       <div className="license-grid" aria-label="Insurance license disclosures">
         {profiles.map((profile) => (
           <section key={profile.state} aria-labelledby={`license-${profile.state}`}>
-            <p id={`license-${profile.state}`} className="license-state">{profile.stateName} · {profile.availability === "accepting" ? "Accepting inquiries" : profile.availability === "preview" ? "Activation pending" : "Not accepting inquiries"}</p>
+            <p id={`license-${profile.state}`} className="license-state">{profile.stateName} · {profile.authorityApproved ? "Licenses active" : "Entity authority not active"}</p>
             <p>{profile.entityLicense ? `${LEGAL_ENTITY} · Entity license ${profile.entityLicense}` : `${LEGAL_ENTITY} · Entity authority pending verification`}</p>
             <p>{PRODUCER_NAME} · Life insurance producer license {profile.individualLicense}</p>
           </section>
