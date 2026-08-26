@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { getComplianceProfiles, getProductionReadinessErrors, getPublicAcceptingStates } from "@/lib/site-config";
+import { getComplianceProfiles, getProductionReadinessErrors, getPublicAcceptingStates, getSiteUrl, isSiteIndexable } from "@/lib/site-config";
 
 describe("production compliance guard", () => {
   it("does not block an inert preview", () => {
     expect(getProductionReadinessErrors({ NEXT_PUBLIC_LEAD_INTAKE_ENABLED: "false" })).toEqual([]);
+  });
+
+  it("uses the verified custom domain and indexing on Netlify production deploys", () => {
+    expect(isSiteIndexable({ CONTEXT: "production", NEXT_PUBLIC_SITE_INDEXABLE: "false" })).toBe(true);
+    expect(getSiteUrl({ CONTEXT: "production", NEXT_PUBLIC_SITE_URL: "https://sbalife.netlify.app" }).toString()).toBe("https://shorelinebrokerageservices.com/");
   });
 
   it("blocks lead intake when approvals and runtime configuration are absent", () => {

@@ -3,6 +3,7 @@ import type { ComplianceProfile, LicensedState } from "./types";
 export const LEGAL_ENTITY = "Shoreline Brokerage Services LLC";
 export const PRODUCER_NAME = "Samuel G. Johnson";
 export const REVIEWED_AT = "2026-08-26";
+export const PRODUCTION_SITE_URL = "https://shorelinebrokerageservices.com";
 export const LICENSED_STATES = ["CA", "WA", "OR"] as const;
 type Env = Record<string, string | undefined>;
 
@@ -35,12 +36,17 @@ export function isAcceptingState(
 }
 
 export function getSiteUrl(env: Env = process.env): URL {
+  if (env.CONTEXT === "production") return new URL(PRODUCTION_SITE_URL);
   const value = env.NEXT_PUBLIC_SITE_URL || env.URL || "https://sba-li.netlify.app";
   try {
     return new URL(value);
   } catch {
     return new URL("https://sba-li.netlify.app");
   }
+}
+
+export function isSiteIndexable(env: Env = process.env): boolean {
+  return env.CONTEXT === "production" || env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
 }
 
 export function getComplianceProfiles(env: Env = process.env): ComplianceProfile[] {
@@ -139,7 +145,7 @@ export function getProductionReadinessErrors(env: Env): string[] {
   if (publicReferral !== serverReferral) errors.push("Public and server referral intake flags must match");
   if (publicReferral && env.REFERRAL_PROGRAM_APPROVED !== "true") errors.push("REFERRAL_PROGRAM_APPROVED must be true");
   if (env.LEAD_INTAKE_ENABLED !== "true") errors.push("LEAD_INTAKE_ENABLED must be true");
-  if (env.NEXT_PUBLIC_SITE_INDEXABLE !== "true") errors.push("NEXT_PUBLIC_SITE_INDEXABLE must be true");
+  if (!isSiteIndexable(env)) errors.push("The production site must be indexable");
   return errors;
 }
 
@@ -155,7 +161,7 @@ export const siteConfig = {
   acceptingStates: getPublicAcceptingStates(),
   configuredStates: getPublicConfiguredStates(),
   referralIntakeEnabled: process.env.NEXT_PUBLIC_REFERRAL_INTAKE_ENABLED === "true",
-  indexable: process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true",
+  indexable: isSiteIndexable(),
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL,
   publicEmail: process.env.NEXT_PUBLIC_BUSINESS_EMAIL,
   publicPhone: process.env.NEXT_PUBLIC_BUSINESS_PHONE,

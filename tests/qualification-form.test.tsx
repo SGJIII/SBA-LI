@@ -19,7 +19,7 @@ describe("qualification form", () => {
   beforeEach(() => push.mockReset());
 
   it("shows the direct contact path but keeps preview submission disabled", async () => {
-    render(<QualificationForm leadIntakeEnabled={false} configuredStates={["WA"]} referralIntakeEnabled={false} />);
+    render(<QualificationForm leadIntakeEnabled={false} siteIsLive={false} configuredStates={["WA"]} referralIntakeEnabled={false} />);
     const user = await reachStateStep();
     await user.selectOptions(screen.getByLabelText("State of residence"), "WA");
     await user.click(screen.getByRole("button", { name: "Continue" }));
@@ -28,7 +28,7 @@ describe("qualification form", () => {
   });
 
   it("never requests contact details outside Washington when referral intake is disabled", async () => {
-    render(<QualificationForm leadIntakeEnabled={false} configuredStates={["WA"]} referralIntakeEnabled={false} />);
+    render(<QualificationForm leadIntakeEnabled={false} siteIsLive={false} configuredStates={["WA"]} referralIntakeEnabled={false} />);
     const user = await reachStateStep();
     await user.selectOptions(screen.getByLabelText("State of residence"), "NY");
     await user.click(screen.getByRole("button", { name: "Continue" }));
@@ -38,11 +38,20 @@ describe("qualification form", () => {
   });
 
   it("can reveal the dormant referral path only behind its separate flag", async () => {
-    render(<QualificationForm leadIntakeEnabled={false} configuredStates={["WA"]} referralIntakeEnabled />);
+    render(<QualificationForm leadIntakeEnabled={false} siteIsLive={false} configuredStates={["WA"]} referralIntakeEnabled />);
     const user = await reachStateStep();
     await user.selectOptions(screen.getByLabelText("State of residence"), "NY");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     await user.click(screen.getByRole("checkbox", { name: /expressly consent/i }));
     expect(screen.getByLabelText("Full name")).toBeInTheDocument();
+  });
+
+  it("does not request contact details when the public Washington intake is paused", async () => {
+    render(<QualificationForm leadIntakeEnabled={false} siteIsLive configuredStates={["WA"]} referralIntakeEnabled={false} />);
+    const user = await reachStateStep();
+    await user.selectOptions(screen.getByLabelText("State of residence"), "WA");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.queryByLabelText("Full name")).not.toBeInTheDocument();
+    expect(screen.getByText(/secure online inquiry form is temporarily paused/i)).toBeInTheDocument();
   });
 });

@@ -21,10 +21,18 @@ export function ContentPage({
     mainEntityOfPage: url,
     publisher: { "@type": "Organization", name: "Shoreline Brokerage Services LLC" },
   };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: getSiteUrl().toString() },
+      { "@type": "ListItem", position: 2, name: frontmatter.title, item: url },
+    ],
+  };
 
   return (
     <>
-      <JsonLd data={articleSchema} />
+      <JsonLd data={[articleSchema, breadcrumbSchema]} />
       <div className="content-hero">
         <SiteHeader compact />
         <div className="content-hero-inner">

@@ -44,7 +44,7 @@ export function SiteFooter() {
           Not affiliated with or endorsed by the U.S. Small Business Administration or any lender.
           Coverage, eligibility, underwriting, timing, and collateral assignment are determined by the applicable carrier and lender.
         </p>
-        <p>© {new Date().getFullYear()} {LEGAL_ENTITY}. {siteConfig.leadIntakeEnabled ? `Direct inquiries are accepted only in ${siteConfig.acceptingStates.join(", ")}.` : "Review preview; applications are not being accepted."}</p>
+        <p>© {new Date().getFullYear()} {LEGAL_ENTITY}. {siteConfig.leadIntakeEnabled ? `Direct inquiries are accepted only in ${siteConfig.acceptingStates.join(", ")}.` : siteConfig.indexable ? "Washington educational service is live; online intake is temporarily paused." : "Review preview; applications are not being accepted."}</p>
       </div>
     </footer>
   );

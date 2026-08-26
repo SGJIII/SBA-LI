@@ -8,25 +8,35 @@ export default function Home() {
   const profiles = getComplianceProfiles();
   const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "InsuranceAgency",
     name: LEGAL_ENTITY,
     url: getSiteUrl().toString(),
-    description: "Insurance brokerage guidance for business borrowers navigating lender-requested life insurance.",
+    description: "Washington insurance brokerage guidance for business borrowers navigating lender-requested SBA loan life insurance.",
+    areaServed: { "@type": "State", name: "Washington" },
+    ...(siteConfig.publicEmail ? { email: siteConfig.publicEmail } : {}),
+    ...(siteConfig.publicPhone ? { telephone: siteConfig.publicPhone } : {}),
+  };
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Shoreline Brokerage Services",
+    alternateName: "Shoreline",
+    url: getSiteUrl().toString(),
   };
 
   return (
     <main>
-      <JsonLd data={organizationSchema} />
+      <JsonLd data={[organizationSchema, websiteSchema]} />
       <section className="hero-shell">
         <SiteHeader />
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Life insurance for SBA borrowers</p>
-            <h1>Keep your SBA closing moving forward.</h1>
+            <p className="eyebrow">Washington SBA loan life insurance</p>
+            <h1>Life insurance for Washington SBA loan closings.</h1>
             <p className="hero-lede">
-              Explore collateral-assignment life insurance with a licensed specialist.
-              Accelerated and no-medical-exam pathways may be available, subject to
-              carrier eligibility and underwriting.
+              Understand lender-requested coverage, possible accelerated underwriting,
+              and collateral assignment with a Washington-licensed insurance producer.
+              Availability and timing remain subject to carrier and lender requirements.
             </p>
             <div className="trust-row" aria-label="States being prepared for direct service">
               <span>WA</span>
@@ -36,6 +46,7 @@ export default function Home() {
           </div>
           <QualificationForm
             leadIntakeEnabled={siteConfig.leadIntakeEnabled}
+            siteIsLive={siteConfig.indexable}
             configuredStates={siteConfig.configuredStates}
             referralIntakeEnabled={siteConfig.referralIntakeEnabled}
           />
@@ -46,7 +57,7 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">A focused process</p>
-            <h2>From lender request to a carrier decision.</h2>
+            <h2>From a lender request to a carrier decision.</h2>
           </div>
           <p>Shoreline helps organize the insurance process while the lender and carrier retain control of their requirements and decisions.</p>
         </div>
@@ -77,9 +88,21 @@ export default function Home() {
         </div>
         <div className="resource-grid">
           <Link href="/sba-7a-life-insurance-requirements"><span>Guide</span><h3>SBA 7(a) life insurance requirements</h3><p>Understand when a lender may request coverage and what the borrower should confirm.</p></Link>
-          <Link href="/collateral-assignment-life-insurance-california"><span>California</span><h3>Collateral assignment in California</h3><p>Review the process and the disclosures that apply to this preview.</p></Link>
           <Link href="/collateral-assignment-life-insurance-washington"><span>Washington</span><h3>Collateral assignment in Washington</h3><p>See the state licensing facts and practical coordination steps.</p></Link>
-          <Link href="/collateral-assignment-life-insurance-oregon"><span>Oregon</span><h3>Collateral assignment in Oregon</h3><p>Learn what to prepare without sending sensitive records through the site.</p></Link>
+          <Link href="/how-fast-can-i-get-life-insurance-for-a-business-loan"><span>Timing</span><h3>How fast can business-loan life insurance move?</h3><p>See which underwriting, carrier, and assignment steps can affect the closing timeline.</p></Link>
+        </div>
+      </section>
+
+      <section className="faq-section" aria-labelledby="faq-heading">
+        <div className="section-heading">
+          <div><p className="eyebrow">Washington borrower questions</p><h2 id="faq-heading">What to know before choosing an underwriting path.</h2></div>
+          <p>Start with the lender&apos;s written requirement. A producer can help coordinate the process, but the lender and carrier make the controlling decisions.</p>
+        </div>
+        <div className="faq-list">
+          <details><summary>Does every SBA 7(a) loan require life insurance?</summary><p>No. The lender evaluates the transaction under the governing SBA guidance and should identify whether coverage is required, whose life must be insured, and what evidence it will accept.</p></details>
+          <details><summary>Can an existing policy satisfy the lender?</summary><p>Possibly. Ask the lender whether it will consider the policy, required amount and duration, ownership, beneficiaries, and a collateral assignment. The carrier must also be able to record an acceptable assignment.</p></details>
+          <details><summary>Can I qualify without a medical exam?</summary><p>Accelerated or no-exam pathways may be available, but they still involve underwriting. A carrier may request an exam, records, financial evidence, or a traditional review.</p></details>
+          <details><summary>How quickly can collateral assignment be completed?</summary><p>Timing varies across underwriting, policy issuance, assignment processing, and lender review. No approval or closing date can be guaranteed.</p></details>
         </div>
       </section>
 

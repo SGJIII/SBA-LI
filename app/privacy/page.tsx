@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Privacy notice", description: "Privacy notice for the Shoreline Brokerage Services SBA life insurance review site.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = { title: "Privacy notice", description: "Privacy notice for the Shoreline Brokerage Services SBA life insurance website.", alternates: { canonical: "/privacy" } };
 
 export default function PrivacyPage() {
   return (
     <main className="legal-page">
       <p className="eyebrow">Last reviewed August 26, 2026</p>
       <h1>Privacy notice</h1>
-      <p>{siteConfig.leadIntakeEnabled ? `Shoreline accepts initial inquiries only from residents of ${siteConfig.acceptingStates.join(", ")}. It does not request or accept an insurance application through this website.` : "This deployment is a review preview. Lead intake and third-party notifications are disabled, and you should not enter personal information into the preview form."}</p>
+      <p>{siteConfig.leadIntakeEnabled ? `Shoreline accepts initial inquiries only from residents of ${siteConfig.acceptingStates.join(", ")}. It does not request or accept an insurance application through this website.` : siteConfig.indexable ? "This website is live, but the online inquiry form is temporarily paused. No contact information is collected through the availability flow while intake is disabled." : "This deployment is a review preview. Lead intake and third-party notifications are disabled, and you should not enter personal information into the preview form."}</p>
       <h2>Information the inquiry form collects</h2>
       <p>When intake is available, the form requests only a loan-amount range, expected closing date, state of residence, name, optional business name, email, phone number, and consent records. It is not designed to collect medical, financial, tax, identity, or policy documents.</p>
       <h2>How information is used</h2>

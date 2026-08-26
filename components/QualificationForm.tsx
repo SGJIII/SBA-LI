@@ -41,10 +41,12 @@ const STEP_TITLES = [
 
 export function QualificationForm({
   leadIntakeEnabled,
+  siteIsLive,
   configuredStates,
   referralIntakeEnabled,
 }: {
   leadIntakeEnabled: boolean;
+  siteIsLive: boolean;
   configuredStates: readonly string[];
   referralIntakeEnabled: boolean;
 }) {
@@ -57,6 +59,8 @@ export function QualificationForm({
   const direct = configuredStates.includes(form.state);
   const unavailable = Boolean(form.state) && !direct;
   const needsReferralConsent = unavailable && referralIntakeEnabled;
+  const liveIntakePending = siteIsLive && direct && !leadIntakeEnabled;
+  const showContactFields = (direct && !liveIntakePending) || (needsReferralConsent && form.referralConsent);
 
   const canContinue = useMemo(() => {
     if (step === 0) return Boolean(form.loanAmountBand);
@@ -77,7 +81,7 @@ export function QualificationForm({
   async function submitLead(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!leadIntakeEnabled) {
-      setStatus("This is a review preview. No information was submitted.");
+      setStatus(siteIsLive ? "Online intake is temporarily unavailable. No information was submitted." : "This is a review preview. No information was submitted.");
       return;
     }
     if (needsReferralConsent && !form.referralConsent) {
@@ -123,7 +127,7 @@ export function QualificationForm({
     >
       <input type="hidden" name="form-name" value="sba-life-insurance-lead" />
       <p className="hidden-field" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
-      <div className="preview-badge">{leadIntakeEnabled ? "Available intake" : "Review preview"}</div>
+      <div className="preview-badge">{leadIntakeEnabled ? "Washington intake" : siteIsLive ? "Washington service" : "Review preview"}</div>
       <p className="step-label">Step {step + 1} of 4</p>
       <h2 id="intake-title">{STEP_TITLES[step]}</h2>
       <div className="progress" role="progressbar" aria-label="Qualification progress" aria-valuemin={1} aria-valuemax={4} aria-valuenow={step + 1} aria-valuetext={`Step ${step + 1} of 4`}>
@@ -178,7 +182,14 @@ export function QualificationForm({
             </div>
           )}
 
-          {(direct || (needsReferralConsent && form.referralConsent)) && (
+          {liveIntakePending && (
+            <div className="referral-panel">
+              <p className="referral-title">Washington service is available, but the secure online inquiry form is temporarily paused.</p>
+              <p>Review the Washington borrower guide now and return when online intake is enabled. No contact information is requested or retained on this path.</p>
+            </div>
+          )}
+
+          {showContactFields && (
             <div className="field-grid">
               <label>Full name<input name="fullName" autoComplete="name" required value={form.fullName} onChange={(event) => update("fullName", event.target.value)} /></label>
               <label>Business name <span>(optional)</span><input name="businessName" autoComplete="organization" value={form.businessName} onChange={(event) => update("businessName", event.target.value)} /></label>
@@ -201,14 +212,15 @@ export function QualificationForm({
         {step > 0 && <button className="back-button" type="button" onClick={() => setStep((current) => current - 1)}>Back</button>}
         {step < 3 && <button className="continue-button" type="button" disabled={!canContinue} onClick={goNext}>Continue</button>}
         {step === 3 && unavailable && (!referralIntakeEnabled || !form.referralConsent) && <a className="continue-button" href="/thank-you/unavailable">Finish without sharing</a>}
-        {step === 3 && (direct || (needsReferralConsent && form.referralConsent)) && (
+        {step === 3 && liveIntakePending && <a className="continue-button" href="/collateral-assignment-life-insurance-washington">Read the Washington guide</a>}
+        {step === 3 && showContactFields && (
           <button className="continue-button" type="submit" disabled={!leadIntakeEnabled || submitting}>
-            {leadIntakeEnabled ? (submitting ? "Submitting…" : "Submit inquiry") : "Submissions disabled in preview"}
+            {leadIntakeEnabled ? (submitting ? "Submitting…" : "Submit inquiry") : siteIsLive ? "Online intake temporarily unavailable" : "Submissions disabled in preview"}
           </button>
         )}
       </div>
       <p className="form-status" role="status" aria-live="polite">{status}</p>
-      <p className="preview-note">{leadIntakeEnabled ? "Do not submit medical, financial, tax, identity, or policy documents through this form." : "This preview does not collect or transmit information. Do not enter sensitive medical or financial data."}</p>
+      <p className="preview-note">{leadIntakeEnabled ? "Do not submit medical, financial, tax, identity, or policy documents through this form." : siteIsLive ? "No information is collected while online intake is paused. Never submit sensitive medical or financial data here." : "This preview does not collect or transmit information. Do not enter sensitive medical or financial data."}</p>
     </form>
   );
 }

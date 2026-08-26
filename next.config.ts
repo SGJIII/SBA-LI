@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ];
-    if (process.env.NEXT_PUBLIC_SITE_INDEXABLE !== "true") {
+    const indexable = process.env.CONTEXT === "production" || process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
+    if (!indexable) {
       securityHeaders.push({ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" });
     }
     return [{ source: "/:path*", headers: securityHeaders }];

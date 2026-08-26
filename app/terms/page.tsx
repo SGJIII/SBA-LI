@@ -15,7 +15,7 @@ export default function TermsPage() {
       <h2>No SBA or lender affiliation</h2>
       <p>Shoreline Brokerage Services LLC is not affiliated with or endorsed by the U.S. Small Business Administration or any lender.</p>
       <h2>Inquiry limitations</h2>
-      <p>{siteConfig.leadIntakeEnabled ? `Initial inquiries are accepted only from residents of ${siteConfig.acceptingStates.join(", ")}. This website does not accept an insurance application.` : "Applications and inquiries are not being accepted through this preview."} Do not enter or transmit medical, financial, tax, identity, or policy information.</p>
+      <p>{siteConfig.leadIntakeEnabled ? `Initial inquiries are accepted only from residents of ${siteConfig.acceptingStates.join(", ")}. This website does not accept an insurance application.` : siteConfig.indexable ? "The website is public, but its online inquiry form is temporarily paused." : "Applications and inquiries are not being accepted through this preview."} Do not enter or transmit medical, financial, tax, identity, or policy information.</p>
       <h2>Professional advice</h2>
       <p>Consult your lender and appropriately qualified legal, tax, and insurance professionals about your transaction and collateral assignment.</p>
       <p><Link href="/">Return home</Link></p>
