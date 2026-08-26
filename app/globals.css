@@ -32,7 +32,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header nav a:hover { opacity: 1; }
 .site-header .nav-cta { padding: .75rem 1rem; border: 1px solid rgba(255,255,255,.28); opacity: 1; }
 .brand { display: flex; align-items: center; gap: .85rem; }
-.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; font: italic 1.45rem Georgia, serif; color: #e2c58e; }
+.brand-mark { position: relative; width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; color: #e2c58e; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; }
+.brand-mark::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(226,197,142,.22); border-radius: inherit; }
+.brand-mark svg { width: 24px; height: 24px; transition: transform .25s ease; }
+.brand:hover .brand-mark svg { transform: translateY(-1px); }
 .brand strong, .brand small { display: block; }
 .brand strong { font: 1.16rem Georgia, serif; letter-spacing: .03em; }
 .brand small { margin-top: .17rem; font-size: .57rem; letter-spacing: .22em; text-transform: uppercase; opacity: .72; }
@@ -153,6 +156,8 @@ h1 { max-width: 720px; margin: 0; font-size: clamp(3.35rem, 6.2vw, 6.25rem); lin
 
 .site-footer { padding: clamp(4rem, 7vw, 6rem) max(6vw, calc((100vw - 1180px)/2)) 2rem; background: #071b1d; color: #fff; }
 .footer-top { display: flex; justify-content: space-between; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.12); }
+.footer-brand-lockup { display: flex; align-items: center; gap: 1rem; }
+.footer-brand-mark { width: 48px; height: 48px; flex-basis: 48px; }
 .footer-brand { margin: 0; font: 1.7rem Georgia, serif; }
 .footer-copy { max-width: 480px; color: rgba(255,255,255,.55); font-size: .8rem; line-height: 1.6; }
 .footer-top nav { display: flex; gap: 1.4rem; font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }

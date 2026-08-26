@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 
 export function SiteHeader({ compact = false }: { compact?: boolean }) {
   return (
     <header className={compact ? "site-header compact" : "site-header"}>
       <Link className="brand" href="/" aria-label="Shoreline Brokerage Services home">
-        <span className="brand-mark" aria-hidden="true">S</span>
+        <BrandMark />
         <span>
           <strong>Shoreline</strong>
           <small>Brokerage Services</small>

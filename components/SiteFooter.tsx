@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { getComplianceProfiles, LEGAL_ENTITY, PRODUCER_NAME, siteConfig } from "@/lib/site-config";
 
 export function SiteFooter() {
@@ -8,7 +9,10 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-top">
         <div>
-          <p className="footer-brand">{LEGAL_ENTITY}</p>
+          <div className="footer-brand-lockup">
+            <BrandMark className="footer-brand-mark" />
+            <p className="footer-brand">{LEGAL_ENTITY}</p>
+          </div>
           <p className="footer-copy">
             Educational guidance for business borrowers navigating lender-requested life insurance.
           </p>
