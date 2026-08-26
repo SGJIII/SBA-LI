@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         {!siteConfig.leadIntakeEnabled && (
-          <aside className="preview-bar" aria-label="Preview status">Review preview · Applications are not being accepted</aside>
+          <aside className="preview-bar" aria-label="Preview status">Review preview · Online inquiries are not being accepted</aside>
         )}
         <div id="main-content">{children}</div>
         <SiteFooter />

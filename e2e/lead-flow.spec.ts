@@ -33,7 +33,7 @@ test("direct-state flow reaches disabled contact submission", async ({ page }) =
   await expect(page.getByRole("button", { name: "Submissions disabled in preview" })).toBeDisabled();
 });
 
-test("other-state flow requires referral opt-in before showing contact fields", async ({ page }) => {
+test("other-state flow retains no contact information", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Under $500,000" }).click();
   await page.getByRole("button", { name: "Continue" }).click();
@@ -42,8 +42,8 @@ test("other-state flow requires referral opt-in before showing contact fields", 
   await page.getByLabel("State of residence").selectOption("NY");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByLabel("Full name")).toHaveCount(0);
-  await page.getByRole("checkbox", { name: /expressly consent/i }).check();
-  await expect(page.getByLabel("Full name")).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: /expressly consent/i })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Finish without sharing" })).toHaveAttribute("href", "/thank-you/unavailable");
 });
 
 test("all required content routes render", async ({ request }) => {

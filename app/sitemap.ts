@@ -1,10 +1,21 @@
 import type { MetadataRoute } from "next";
 import { SEO_ROUTES } from "@/lib/content";
-import { getSiteUrl } from "@/lib/site-config";
+import { getComplianceProfiles, getSiteUrl } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = getSiteUrl();
-  const routes = ["/", ...SEO_ROUTES, "/privacy", "/terms", "/disclosures"];
+  const acceptingStates = new Set(getComplianceProfiles().filter((profile) => profile.availability === "accepting").map((profile) => profile.state));
+  const routes = [
+    "/",
+    ...SEO_ROUTES.filter((route) => {
+      if (route.endsWith("-california")) return acceptingStates.has("CA");
+      if (route.endsWith("-oregon")) return acceptingStates.has("OR");
+      return true;
+    }),
+    "/privacy",
+    "/terms",
+    "/disclosures",
+  ];
   return routes.map((route, index) => ({
     url: new URL(route, origin).toString(),
     lastModified: new Date("2026-08-26T00:00:00.000Z"),

@@ -19,20 +19,29 @@ describe("qualification form", () => {
   beforeEach(() => push.mockReset());
 
   it("shows the direct contact path but keeps preview submission disabled", async () => {
-    render(<QualificationForm leadIntakeEnabled={false} />);
+    render(<QualificationForm leadIntakeEnabled={false} configuredStates={["WA"]} referralIntakeEnabled={false} />);
     const user = await reachStateStep();
-    await user.selectOptions(screen.getByLabelText("State of residence"), "CA");
+    await user.selectOptions(screen.getByLabelText("State of residence"), "WA");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     expect(screen.getByLabelText("Full name")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Submissions disabled in preview" })).toBeDisabled();
   });
 
-  it("hides contact fields outside direct states until separate referral consent", async () => {
-    render(<QualificationForm leadIntakeEnabled={false} />);
+  it("never requests contact details outside Washington when referral intake is disabled", async () => {
+    render(<QualificationForm leadIntakeEnabled={false} configuredStates={["WA"]} referralIntakeEnabled={false} />);
     const user = await reachStateStep();
     await user.selectOptions(screen.getByLabelText("State of residence"), "NY");
     await user.click(screen.getByRole("button", { name: "Continue" }));
     expect(screen.queryByLabelText("Full name")).not.toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /expressly consent/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Finish without sharing" })).toHaveAttribute("href", "/thank-you/unavailable");
+  });
+
+  it("can reveal the dormant referral path only behind its separate flag", async () => {
+    render(<QualificationForm leadIntakeEnabled={false} configuredStates={["WA"]} referralIntakeEnabled />);
+    const user = await reachStateStep();
+    await user.selectOptions(screen.getByLabelText("State of residence"), "NY");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
     await user.click(screen.getByRole("checkbox", { name: /expressly consent/i }));
     expect(screen.getByLabelText("Full name")).toBeInTheDocument();
   });

@@ -51,7 +51,7 @@ async function sendOperatorAlert(lead: ReturnType<typeof validateLeadSubmission>
   await client.messages.create({
     from: TWILIO_FROM_NUMBER,
     to: TWILIO_TO_NUMBER,
-    body: `New SBA life inquiry · ${data.state} · ${LOAN_LABELS[data.loanAmountBand]} · closes ${data.expectedClosingDate} · ${data.fullName} · ${data.phone}`,
+    body: `New SBA life inquiry · ${data.state} · ${LOAN_LABELS[data.loanAmountBand]} · closes ${data.expectedClosingDate} · ID ${data.submissionId}`,
   });
 }
 

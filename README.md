@@ -1,6 +1,6 @@
 # Shoreline SBA Life Insurance
 
-Next.js App Router site for Shoreline Brokerage Services LLC. The initial deployment is a noindex review preview with lead intake and external notifications disabled.
+Next.js App Router site for Shoreline Brokerage Services LLC. Production activation is state-specific; Washington is the first planned accepting state, while California and Oregon remain unavailable until their separate gates are complete.
 
 ## Local development
 
@@ -11,7 +11,7 @@ pnpm install
 pnpm dev
 ```
 
-The preview intentionally does not generate Netlify's static form detector. Copy `.env.example` to a local environment file only when needed; never commit real values.
+An intake-disabled build intentionally does not generate Netlify's static form detector. Copy `.env.example` to a local environment file only when needed; never commit real values.
 
 ## Validation
 
@@ -25,7 +25,9 @@ pnpm test:e2e
 
 ## Production activation
 
-Setting `NEXT_PUBLIC_LEAD_INTAKE_ENABLED=true` activates a strict build guard. The build fails unless the public business details, CA/OR entity license numbers, state authority and appointment approvals, privacy/copy/referral approvals, Calendly URL, and Twilio/Resend runtime configuration are all present. Secrets belong in Netlify environment variables only.
+Setting `NEXT_PUBLIC_LEAD_INTAKE_ENABLED=true` activates a strict build guard. `NEXT_PUBLIC_ACCEPTING_STATES` and `ACCEPTING_STATES` must contain the same comma-separated state list. The build requires public business details, authority and appointment approval for every accepting state, privacy/copy approval, a Calendly URL, and Twilio/Resend runtime configuration. CA and OR entity license numbers are required only when those states are activated. Secrets belong in Netlify environment variables only.
+
+For a Washington-only launch, both accepting-state variables must be `WA`. Keep both referral flags false; no contact fields are then shown and no contact data is retained for residents of other states. Referral intake has its own public/server flags and cannot activate without `REFERRAL_PROGRAM_APPROVED=true`.
 
 The generated Netlify form detector is ignored by Git and created during an enabled production build. Verified submissions trigger `netlify/functions/submission-created.ts` using Netlify's typed `formSubmitted` event.
 

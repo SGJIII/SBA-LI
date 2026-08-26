@@ -43,7 +43,7 @@ export function ContentPage({
             <p className="eyebrow">Review your timeline</p>
             <h2>Start with four practical details.</h2>
             <p>Loan range, closing date, state of residence, and preferred contact information.</p>
-            <Link className="button-link" href="/#qualification">Open the preview intake</Link>
+            <Link className="button-link" href="/#qualification">Check state availability</Link>
           </div>
           <div className="source-card">
             <p className="source-title">Official sources</p>

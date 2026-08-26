@@ -27,7 +27,7 @@ export function SiteFooter() {
       <div className="license-grid" aria-label="Insurance license disclosures">
         {profiles.map((profile) => (
           <section key={profile.state} aria-labelledby={`license-${profile.state}`}>
-            <p id={`license-${profile.state}`} className="license-state">{profile.stateName}</p>
+            <p id={`license-${profile.state}`} className="license-state">{profile.stateName} · {profile.availability === "accepting" ? "Accepting inquiries" : profile.availability === "preview" ? "Activation pending" : "Not accepting inquiries"}</p>
             <p>{profile.entityLicense ? `${LEGAL_ENTITY} · Entity license ${profile.entityLicense}` : `${LEGAL_ENTITY} · Entity authority pending verification`}</p>
             <p>{PRODUCER_NAME} · Life insurance producer license {profile.individualLicense}</p>
           </section>
@@ -44,7 +44,7 @@ export function SiteFooter() {
           Not affiliated with or endorsed by the U.S. Small Business Administration or any lender.
           Coverage, eligibility, underwriting, timing, and collateral assignment are determined by the applicable carrier and lender.
         </p>
-        <p>© {new Date().getFullYear()} {LEGAL_ENTITY}. Review preview; applications are not being accepted.</p>
+        <p>© {new Date().getFullYear()} {LEGAL_ENTITY}. {siteConfig.leadIntakeEnabled ? `Direct inquiries are accepted only in ${siteConfig.acceptingStates.join(", ")}.` : "Review preview; applications are not being accepted."}</p>
       </div>
     </footer>
   );

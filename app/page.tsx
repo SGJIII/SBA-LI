@@ -29,12 +29,16 @@ export default function Home() {
               carrier eligibility and underwriting.
             </p>
             <div className="trust-row" aria-label="States being prepared for direct service">
-              <span>CA</span><span>WA</span><span>OR</span>
-              <p>Clear guidance. Responsive follow-through.</p>
+              <span>WA</span>
+              <p>Washington first. Additional states added only after approval.</p>
             </div>
             <p className="hero-fine-print">Approval, coverage amount, and timing are never guaranteed.</p>
           </div>
-          <QualificationForm leadIntakeEnabled={siteConfig.leadIntakeEnabled} />
+          <QualificationForm
+            leadIntakeEnabled={siteConfig.leadIntakeEnabled}
+            configuredStates={siteConfig.configuredStates}
+            referralIntakeEnabled={siteConfig.referralIntakeEnabled}
+          />
         </div>
       </section>
 
@@ -83,7 +87,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">Licensing transparency</p>
           <h2 id="license-heading">Verified facts, shown plainly.</h2>
-          <p>The first preview distinguishes individual producer licenses from business-entity authority. Direct intake will remain disabled until every production requirement is documented.</p>
+          <p>Washington is the first planned service state. California and Oregon remain unavailable until their separate business-entity, carrier-readiness, disclosure, and approval gates are documented.</p>
         </div>
         <div className="compliance-list">
           {profiles.map((profile) => (

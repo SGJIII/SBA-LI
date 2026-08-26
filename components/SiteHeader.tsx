@@ -14,7 +14,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
       <nav aria-label="Primary navigation">
         <Link href="/#process">Process</Link>
         <Link href="/sba-7a-life-insurance-requirements">SBA guide</Link>
-        <Link className="nav-cta" href="/#qualification">Review the intake</Link>
+        <Link className="nav-cta" href="/#qualification">Check availability</Link>
       </nav>
     </header>
   );

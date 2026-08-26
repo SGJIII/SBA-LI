@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { isDirectState } from "@/lib/site-config";
 import { LOAN_LABELS, US_STATES } from "@/lib/lead";
 import type { LoanAmountBand } from "@/lib/types";
 
@@ -40,15 +39,24 @@ const STEP_TITLES = [
   "How should we contact you?",
 ];
 
-export function QualificationForm({ leadIntakeEnabled }: { leadIntakeEnabled: boolean }) {
+export function QualificationForm({
+  leadIntakeEnabled,
+  configuredStates,
+  referralIntakeEnabled,
+}: {
+  leadIntakeEnabled: boolean;
+  configuredStates: readonly string[];
+  referralIntakeEnabled: boolean;
+}) {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<FormState>(INITIAL_STATE);
   const [minimumDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const direct = isDirectState(form.state);
-  const needsReferralConsent = Boolean(form.state) && !direct;
+  const direct = configuredStates.includes(form.state);
+  const unavailable = Boolean(form.state) && !direct;
+  const needsReferralConsent = unavailable && referralIntakeEnabled;
 
   const canContinue = useMemo(() => {
     if (step === 0) return Boolean(form.loanAmountBand);
@@ -73,7 +81,7 @@ export function QualificationForm({ leadIntakeEnabled }: { leadIntakeEnabled: bo
       return;
     }
     if (needsReferralConsent && !form.referralConsent) {
-      router.push("/thank-you/referral?declined=1");
+      router.push("/thank-you/unavailable");
       return;
     }
 
@@ -115,7 +123,7 @@ export function QualificationForm({ leadIntakeEnabled }: { leadIntakeEnabled: bo
     >
       <input type="hidden" name="form-name" value="sba-life-insurance-lead" />
       <p className="hidden-field" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
-      <div className="preview-badge">Review preview</div>
+      <div className="preview-badge">{leadIntakeEnabled ? "Available intake" : "Review preview"}</div>
       <p className="step-label">Step {step + 1} of 4</p>
       <h2 id="intake-title">{STEP_TITLES[step]}</h2>
       <div className="progress" role="progressbar" aria-label="Qualification progress" aria-valuemin={1} aria-valuemax={4} aria-valuenow={step + 1} aria-valuetext={`Step ${step + 1} of 4`}>
@@ -146,7 +154,7 @@ export function QualificationForm({ leadIntakeEnabled }: { leadIntakeEnabled: bo
             <option value="">Select a state</option>
             {US_STATES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
           </select>
-          <p className="field-hint">Shoreline is preparing direct intake for California, Washington, and Oregon.</p>
+          <p className="field-hint">Shoreline accepts direct inquiries only in states marked available. Washington is the first planned live state.</p>
         </div>
       )}
 
@@ -163,7 +171,14 @@ export function QualificationForm({ leadIntakeEnabled }: { leadIntakeEnabled: bo
             </div>
           )}
 
-          {(!needsReferralConsent || form.referralConsent) && (
+          {unavailable && !referralIntakeEnabled && (
+            <div className="referral-panel">
+              <p className="referral-title">Shoreline is not accepting inquiries in {US_STATES.find(([code]) => code === form.state)?.[1]}.</p>
+              <p>No contact information is requested or retained. Additional states will be added only after their licensing and compliance gates are complete.</p>
+            </div>
+          )}
+
+          {(direct || (needsReferralConsent && form.referralConsent)) && (
             <div className="field-grid">
               <label>Full name<input name="fullName" autoComplete="name" required value={form.fullName} onChange={(event) => update("fullName", event.target.value)} /></label>
               <label>Business name <span>(optional)</span><input name="businessName" autoComplete="organization" value={form.businessName} onChange={(event) => update("businessName", event.target.value)} /></label>
@@ -185,15 +200,15 @@ export function QualificationForm({ leadIntakeEnabled }: { leadIntakeEnabled: bo
       <div className="form-actions">
         {step > 0 && <button className="back-button" type="button" onClick={() => setStep((current) => current - 1)}>Back</button>}
         {step < 3 && <button className="continue-button" type="button" disabled={!canContinue} onClick={goNext}>Continue</button>}
-        {step === 3 && needsReferralConsent && !form.referralConsent && <a className="continue-button" href="/thank-you/referral?declined=1">Finish without sharing</a>}
-        {step === 3 && (!needsReferralConsent || form.referralConsent) && (
+        {step === 3 && unavailable && (!referralIntakeEnabled || !form.referralConsent) && <a className="continue-button" href="/thank-you/unavailable">Finish without sharing</a>}
+        {step === 3 && (direct || (needsReferralConsent && form.referralConsent)) && (
           <button className="continue-button" type="submit" disabled={!leadIntakeEnabled || submitting}>
             {leadIntakeEnabled ? (submitting ? "Submitting…" : "Submit inquiry") : "Submissions disabled in preview"}
           </button>
         )}
       </div>
       <p className="form-status" role="status" aria-live="polite">{status}</p>
-      <p className="preview-note">This preview does not collect or transmit information. Do not enter sensitive medical or financial data.</p>
+      <p className="preview-note">{leadIntakeEnabled ? "Do not submit medical, financial, tax, identity, or policy documents through this form." : "This preview does not collect or transmit information. Do not enter sensitive medical or financial data."}</p>
     </form>
   );
 }

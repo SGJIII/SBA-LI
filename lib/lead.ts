@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isDirectState } from "./site-config";
+import { getServerAcceptingStates, isAcceptingState } from "./site-config";
 import type { LeadSubmission } from "./types";
 
 export const US_STATES = [
@@ -44,6 +44,7 @@ const baseLeadSchema = z.object({
 export function validateLeadSubmission(
   input: unknown,
   today = new Date(),
+  env: Record<string, string | undefined> = process.env,
 ): { success: true; data: LeadSubmission } | { success: false; errors: string[] } {
   const parsed = baseLeadSchema.safeParse(input);
   if (!parsed.success) {
@@ -52,11 +53,15 @@ export function validateLeadSubmission(
 
   const data = parsed.data;
   const todayIso = today.toISOString().slice(0, 10);
+  const acceptingStates = getServerAcceptingStates(env);
+  const direct = isAcceptingState(data.state, acceptingStates);
+  const referralIntakeEnabled = env.REFERRAL_INTAKE_ENABLED === "true";
   const errors: string[] = [];
   if (data.expectedClosingDate < todayIso) errors.push("expectedClosingDate: Closing date cannot be in the past");
   if (!data.contactConsent) errors.push("contactConsent: Contact consent is required");
   if (!data.privacyConsent) errors.push("privacyConsent: Privacy acknowledgment is required");
-  if (!isDirectState(data.state) && !data.referralConsent) errors.push("referralConsent: Referral consent is required outside CA, WA, and OR");
+  if (!direct && !referralIntakeEnabled) errors.push("state: Shoreline is not accepting inquiries in this state");
+  if (!direct && referralIntakeEnabled && !data.referralConsent) errors.push("referralConsent: Referral consent is required outside accepting states");
   if (errors.length) return { success: false, errors };
 
   return {
@@ -66,7 +71,7 @@ export function validateLeadSubmission(
       businessName: data.businessName || undefined,
       contactConsent: true,
       privacyConsent: true,
-      route: isDirectState(data.state) ? "direct" : "referral-opt-in",
+      route: direct ? "direct" : "referral-opt-in",
     },
   };
 }

@@ -10,7 +10,7 @@ export default function QualifiedThankYou() {
       <p className="eyebrow">Next step</p>
       <h1>{siteConfig.leadIntakeEnabled ? "Your inquiry was received." : "This is the qualified-path preview."}</h1>
       <p>{siteConfig.leadIntakeEnabled ? "Use the scheduling link to choose a time for an initial conversation. Do not send medical or financial records through calendar notes." : "No information was submitted. Scheduling remains disabled until the production compliance and integration gates are complete."}</p>
-      {siteConfig.leadIntakeEnabled && siteConfig.calendlyUrl ? <a className="button-link" href={siteConfig.calendlyUrl}>Choose a time</a> : <Link className="button-link" href="/">Return to the preview</Link>}
+      {siteConfig.leadIntakeEnabled && siteConfig.calendlyUrl ? <a className="button-link" href={siteConfig.calendlyUrl}>Choose a time</a> : <Link className="button-link" href="/">Return home</Link>}
     </main>
   );
 }
