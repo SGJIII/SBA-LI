@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { getComplianceProfiles, LEGAL_ENTITY, PRODUCER_NAME, siteConfig } from "@/lib/site-config";
+
+export function SiteFooter() {
+  const profiles = getComplianceProfiles();
+
+  return (
+    <footer className="site-footer">
+      <div className="footer-top">
+        <div>
+          <p className="footer-brand">{LEGAL_ENTITY}</p>
+          <p className="footer-copy">
+            Educational guidance for business borrowers navigating lender-requested life insurance.
+          </p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/disclosures">Disclosures</Link>
+        </nav>
+      </div>
+
+      <div className="license-grid" aria-label="Insurance license disclosures">
+        {profiles.map((profile) => (
+          <section key={profile.state} aria-labelledby={`license-${profile.state}`}>
+            <p id={`license-${profile.state}`} className="license-state">{profile.stateName}</p>
+            <p>{profile.entityLicense ? `${LEGAL_ENTITY} · Entity license ${profile.entityLicense}` : `${LEGAL_ENTITY} · Entity authority pending verification`}</p>
+            <p>{PRODUCER_NAME} · Life insurance producer license {profile.individualLicense}</p>
+          </section>
+        ))}
+      </div>
+
+      <div className="footer-legal">
+        <p>
+          Domiciled in Washington. {siteConfig.publicAddress
+            ? `Principal place of business: ${siteConfig.publicAddress}.`
+            : "Principal place of business will be published before lead intake is activated."}
+        </p>
+        <p>
+          Not affiliated with or endorsed by the U.S. Small Business Administration or any lender.
+          Coverage, eligibility, underwriting, timing, and collateral assignment are determined by the applicable carrier and lender.
+        </p>
+        <p>© {new Date().getFullYear()} {LEGAL_ENTITY}. Review preview; applications are not being accepted.</p>
+      </div>
+    </footer>
+  );
+}

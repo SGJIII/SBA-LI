@@ -1,0 +1,54 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const requiredRoutes = [
+  "/sba-7a-life-insurance-requirements",
+  "/collateral-assignment-life-insurance-california",
+  "/collateral-assignment-life-insurance-washington",
+  "/collateral-assignment-life-insurance-oregon",
+  "/how-fast-can-i-get-life-insurance-for-a-business-loan",
+  "/privacy",
+  "/terms",
+  "/disclosures",
+];
+
+test("preview is noindex, accessible, and submission-disabled", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Keep your SBA closing moving forward." })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.locator('form[name="sba-life-insurance-lead"]')).not.toHaveAttribute("data-netlify");
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("direct-state flow reaches disabled contact submission", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "$500,000–$1 million" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("Expected closing date").fill("2099-09-15");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("State of residence").selectOption("WA");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByLabel("Full name")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Submissions disabled in preview" })).toBeDisabled();
+});
+
+test("other-state flow requires referral opt-in before showing contact fields", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Under $500,000" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("Expected closing date").fill("2099-09-15");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("State of residence").selectOption("NY");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByLabel("Full name")).toHaveCount(0);
+  await page.getByRole("checkbox", { name: /expressly consent/i }).check();
+  await expect(page.getByLabel("Full name")).toBeVisible();
+});
+
+test("all required content routes render", async ({ request }) => {
+  for (const route of requiredRoutes) {
+    const response = await request.get(route);
+    expect(response.ok(), `${route} should render`).toBe(true);
+  }
+});

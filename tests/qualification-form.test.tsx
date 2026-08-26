@@ -1,0 +1,39 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { QualificationForm } from "@/components/QualificationForm";
+
+const push = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+
+async function reachStateStep() {
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "$500,000–$1 million" }));
+  await user.click(screen.getByRole("button", { name: "Continue" }));
+  fireEvent.change(screen.getByLabelText("Expected closing date"), { target: { value: "2099-09-15" } });
+  await user.click(screen.getByRole("button", { name: "Continue" }));
+  return user;
+}
+
+describe("qualification form", () => {
+  beforeEach(() => push.mockReset());
+
+  it("shows the direct contact path but keeps preview submission disabled", async () => {
+    render(<QualificationForm leadIntakeEnabled={false} />);
+    const user = await reachStateStep();
+    await user.selectOptions(screen.getByLabelText("State of residence"), "CA");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByLabelText("Full name")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Submissions disabled in preview" })).toBeDisabled();
+  });
+
+  it("hides contact fields outside direct states until separate referral consent", async () => {
+    render(<QualificationForm leadIntakeEnabled={false} />);
+    const user = await reachStateStep();
+    await user.selectOptions(screen.getByLabelText("State of residence"), "NY");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.queryByLabelText("Full name")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: /expressly consent/i }));
+    expect(screen.getByLabelText("Full name")).toBeInTheDocument();
+  });
+});
