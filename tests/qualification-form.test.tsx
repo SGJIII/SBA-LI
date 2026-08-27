@@ -63,7 +63,8 @@ describe("qualification form", () => {
   });
 
   it("records a lead event only after a successful direct submission", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
     render(<QualificationForm leadIntakeEnabled siteIsLive configuredStates={["WA"]} referralIntakeEnabled={false} />);
     const user = await reachStateStep();
     await user.selectOptions(screen.getByLabelText("State of residence"), "WA");
@@ -76,6 +77,11 @@ describe("qualification form", () => {
     await user.click(screen.getByRole("button", { name: "Submit inquiry" }));
 
     await waitFor(() => expect(analytics.trackLeadSubmission).toHaveBeenCalledWith("direct"));
+    expect(fetchMock).toHaveBeenCalledWith("/__forms.html", expect.objectContaining({
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    }));
+    expect(screen.getByRole("form", { name: "How should we contact you?" })).toHaveAttribute("action", "/__forms.html");
     expect(push).toHaveBeenCalledWith("/thank-you/qualified");
   });
 });

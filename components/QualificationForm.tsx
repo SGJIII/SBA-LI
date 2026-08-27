@@ -40,6 +40,8 @@ const STEP_TITLES = [
   "How should we contact you?",
 ];
 
+const NETLIFY_FORM_ENDPOINT = "/__forms.html";
+
 export function QualificationForm({
   leadIntakeEnabled,
   siteIsLive,
@@ -101,7 +103,7 @@ export function QualificationForm({
     });
 
     try {
-      const response = await fetch("/", {
+      const response = await fetch(NETLIFY_FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: payload.toString(),
@@ -121,6 +123,7 @@ export function QualificationForm({
       id="qualification"
       name="sba-life-insurance-lead"
       method="POST"
+      action={leadIntakeEnabled ? NETLIFY_FORM_ENDPOINT : undefined}
       data-netlify={leadIntakeEnabled ? "true" : undefined}
       data-netlify-honeypot={leadIntakeEnabled ? "bot-field" : undefined}
       onSubmit={submitLead}
