@@ -1,10 +1,12 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QualificationForm } from "@/components/QualificationForm";
 
 const push = vi.fn();
+const analytics = vi.hoisted(() => ({ trackLeadSubmission: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("@/lib/analytics", () => analytics);
 
 async function reachStateStep() {
   const user = userEvent.setup();
@@ -16,7 +18,12 @@ async function reachStateStep() {
 }
 
 describe("qualification form", () => {
-  beforeEach(() => push.mockReset());
+  beforeEach(() => {
+    push.mockReset();
+    analytics.trackLeadSubmission.mockReset();
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
 
   it("shows the direct contact path but keeps preview submission disabled", async () => {
     render(<QualificationForm leadIntakeEnabled={false} siteIsLive={false} configuredStates={["WA"]} referralIntakeEnabled={false} />);
@@ -53,5 +60,22 @@ describe("qualification form", () => {
     await user.click(screen.getByRole("button", { name: "Continue" }));
     expect(screen.queryByLabelText("Full name")).not.toBeInTheDocument();
     expect(screen.getByText(/secure online inquiry form is temporarily paused/i)).toBeInTheDocument();
+  });
+
+  it("records a lead event only after a successful direct submission", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }));
+    render(<QualificationForm leadIntakeEnabled siteIsLive configuredStates={["WA"]} referralIntakeEnabled={false} />);
+    const user = await reachStateStep();
+    await user.selectOptions(screen.getByLabelText("State of residence"), "WA");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.type(screen.getByLabelText("Full name"), "Synthetic Test");
+    await user.type(screen.getByLabelText("Email"), "synthetic@example.com");
+    await user.type(screen.getByLabelText("Phone"), "2065550100");
+    await user.click(screen.getByRole("checkbox", { name: /I agree that Shoreline may contact me/i }));
+    await user.click(screen.getByRole("checkbox", { name: /I acknowledge the privacy notice/i }));
+    await user.click(screen.getByRole("button", { name: "Submit inquiry" }));
+
+    await waitFor(() => expect(analytics.trackLeadSubmission).toHaveBeenCalledWith("direct"));
+    expect(push).toHaveBeenCalledWith("/thank-you/qualified");
   });
 });

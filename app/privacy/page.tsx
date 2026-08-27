@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy notice", description: "Priva
 export default function PrivacyPage() {
   return (
     <main className="legal-page">
-      <p className="eyebrow">Last reviewed August 26, 2026</p>
+      <p className="eyebrow">Last reviewed August 27, 2026</p>
       <h1>Privacy notice</h1>
       <p>{siteConfig.leadIntakeEnabled ? `Shoreline accepts initial inquiries only from residents of ${siteConfig.acceptingStates.join(", ")}. It does not request or accept an insurance application through this website.` : siteConfig.indexable ? "This website is live, but the online inquiry form is temporarily paused. No contact information is collected through the availability flow while intake is disabled." : "This deployment is a review preview. Lead intake and third-party notifications are disabled, and you should not enter personal information into the preview form."}</p>
       <h2>Information the inquiry form collects</h2>
@@ -16,6 +16,8 @@ export default function PrivacyPage() {
       <p>Information submitted from an accepting state is used to respond to the request and coordinate an initial conversation. When referral intake is disabled, no contact information is requested or retained from other states.</p>
       <h2>Service providers</h2>
       <p>When enabled, Netlify Forms stores the inquiry, Twilio sends a minimal alert to the operator, and Resend sends a transactional acknowledgment. Calendly is offered separately for scheduling. Each provider processes information under its own terms and privacy practices.</p>
+      <h2>Website analytics</h2>
+      <p>This site uses Google Analytics to understand page visits, site navigation, device and browser categories, approximate geography, and successful inquiry submissions. Shoreline sends a form name and direct-or-referral route with a successful-submission event; it does not send the form&apos;s name, business name, email, phone number, loan range, closing date, or other entered fields to Google Analytics. Google processes analytics data under its <a href="https://policies.google.com/privacy">privacy policy</a>, and Google provides a <a href="https://tools.google.com/dlpage/gaoptout">browser opt-out add-on</a>.</p>
       <h2>Retention and requests</h2>
       <p>Inquiry information is retained only under Shoreline&apos;s approved retention and deletion procedure. To request access, correction, or deletion, contact {siteConfig.publicEmail ? <a href={`mailto:${siteConfig.publicEmail}`}>{siteConfig.publicEmail}</a> : "the public email shown after activation"} or {siteConfig.publicPhone ? <a href={`tel:${siteConfig.publicPhone}`}>{siteConfig.publicPhone}</a> : "the public phone shown after activation"}.</p>
       <p><Link href="/">Return home</Link></p>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { assertProductionReady, getSiteUrl, siteConfig } from "@/lib/site-config";
 import "./globals.css";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         )}
         <div id="main-content">{children}</div>
         <SiteFooter />
+        {siteConfig.indexable && <GoogleAnalytics />}
       </body>
     </html>
   );

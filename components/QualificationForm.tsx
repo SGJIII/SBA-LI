@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { trackLeadSubmission } from "@/lib/analytics";
 import { LOAN_LABELS, US_STATES } from "@/lib/lead";
 import type { LoanAmountBand } from "@/lib/types";
 
@@ -106,6 +107,7 @@ export function QualificationForm({
         body: payload.toString(),
       });
       if (!response.ok) throw new Error("Submission failed");
+      trackLeadSubmission(direct ? "direct" : "referral-opt-in");
       router.push(direct ? "/thank-you/qualified" : "/thank-you/referral");
     } catch {
       setStatus("We could not submit your inquiry. Please try again later.");
