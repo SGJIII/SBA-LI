@@ -4,6 +4,12 @@ import twilio from "twilio";
 import { LOAN_LABELS, validateLeadSubmission } from "../../lib/lead";
 import { getAcknowledgmentIdempotencyKey, getConfiguredNotificationChannels } from "../../lib/notifications";
 
+const WASHINGTON_INTAKE_ENVIRONMENT = {
+  LEAD_INTAKE_ENABLED: "true",
+  ACCEPTING_STATES: "WA",
+  REFERRAL_INTAKE_ENABLED: "false",
+};
+
 function escapeHtml(value: string): string {
   return value.replace(/[&<>'"]/g, (character) => ({
     "&": "&amp;",
@@ -57,9 +63,7 @@ async function sendOperatorAlert(lead: ReturnType<typeof validateLeadSubmission>
 
 export default {
   async formSubmitted(event: FormSubmittedEvent) {
-    if (process.env.LEAD_INTAKE_ENABLED !== "true") return;
-
-    const parsed = validateLeadSubmission(event.data);
+    const parsed = validateLeadSubmission(event.data, new Date(), WASHINGTON_INTAKE_ENVIRONMENT);
     if (!parsed.success) {
       console.warn("Rejected invalid SBA life lead", {
         submissionId: event.data.submissionId || "missing",

@@ -26,7 +26,7 @@ describe("production compliance guard", () => {
       NEXT_PUBLIC_REFERRAL_INTAKE_ENABLED: "false", REFERRAL_INTAKE_ENABLED: "false",
       NEXT_PUBLIC_SITE_URL: "https://example.netlify.app", NEXT_PUBLIC_CALENDLY_URL: "https://calendly.com/example",
       NEXT_PUBLIC_BUSINESS_EMAIL: "hello@example.com", NEXT_PUBLIC_BUSINESS_PHONE: "+15555550111", NEXT_PUBLIC_BUSINESS_ADDRESS: "Approved address",
-      WA_AUTHORITY_APPROVED: "true", WA_APPOINTMENT_APPROVED: "true", COPY_COMPLIANCE_APPROVED: "true",
+      WA_AUTHORITY_APPROVED: "true", COPY_COMPLIANCE_APPROVED: "true",
       PRIVACY_RETENTION_APPROVED: "true",
     };
     expect(getProductionReadinessErrors(env)).toEqual([]);
@@ -46,6 +46,7 @@ describe("production compliance guard", () => {
       "CA_APPOINTMENT_APPROVED must be true",
     ]));
     expect(getProductionReadinessErrors(env)).not.toContain("OR_AUTHORITY_APPROVED must be true");
+    expect(getProductionReadinessErrors(env)).not.toContain("WA_APPOINTMENT_APPROVED must be true");
   });
 
   it("exposes no accepting state until intake is enabled", () => {

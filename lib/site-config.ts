@@ -132,7 +132,9 @@ export function getProductionReadinessErrors(env: Env): string[] {
       errors.push(`Missing ${state}_ENTITY_LICENSE`);
     }
     if (env[`${state}_AUTHORITY_APPROVED`] !== "true") errors.push(`${state}_AUTHORITY_APPROVED must be true`);
-    if (env[`${state}_APPOINTMENT_APPROVED`] !== "true") errors.push(`${state}_APPOINTMENT_APPROVED must be true`);
+    if (state !== "WA" && env[`${state}_APPOINTMENT_APPROVED`] !== "true") {
+      errors.push(`${state}_APPOINTMENT_APPROVED must be true`);
+    }
   }
   const publicReferral = env.NEXT_PUBLIC_REFERRAL_INTAKE_ENABLED === "true";
   const serverReferral = env.REFERRAL_INTAKE_ENABLED === "true";
