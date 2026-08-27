@@ -2,7 +2,13 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const requiredRoutes = [
+  "/about",
+  "/resources",
   "/sba-7a-life-insurance-requirements",
+  "/how-much-life-insurance-is-required-for-an-sba-loan",
+  "/can-i-use-existing-life-insurance-for-an-sba-loan",
+  "/collateral-assignment-vs-beneficiary-for-sba-loan",
+  "/sba-loan-life-insurance-checklist",
   "/collateral-assignment-life-insurance-california",
   "/collateral-assignment-life-insurance-washington",
   "/collateral-assignment-life-insurance-oregon",

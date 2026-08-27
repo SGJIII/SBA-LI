@@ -2,6 +2,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { QualificationForm } from "@/components/QualificationForm";
 import { SiteHeader } from "@/components/SiteHeader";
+import { RESOURCE_ENTRIES } from "@/lib/content";
 import { getComplianceProfiles, getSiteUrl, LEGAL_ENTITY, siteConfig } from "@/lib/site-config";
 
 export default function Home() {
@@ -85,12 +86,14 @@ export default function Home() {
       <section className="resource-section">
         <div className="section-heading">
           <div><p className="eyebrow">Borrower library</p><h2>Start with the question your lender raised.</h2></div>
+          <p>Source-backed guidance for the requirement, coverage amount, existing policies, assignment, and closing timeline.</p>
         </div>
         <div className="resource-grid">
-          <Link href="/sba-7a-life-insurance-requirements"><span>Guide</span><h3>SBA 7(a) life insurance requirements</h3><p>Understand when a lender may request coverage and what the borrower should confirm.</p></Link>
-          <Link href="/collateral-assignment-life-insurance-washington"><span>Washington</span><h3>Collateral assignment in Washington</h3><p>See the state licensing facts and practical coordination steps.</p></Link>
-          <Link href="/how-fast-can-i-get-life-insurance-for-a-business-loan"><span>Timing</span><h3>How fast can business-loan life insurance move?</h3><p>See which underwriting, carrier, and assignment steps can affect the closing timeline.</p></Link>
+          {RESOURCE_ENTRIES.slice(0, 6).map((resource) => (
+            <Link href={resource.href} key={resource.href}><span>{resource.category}</span><h3>{resource.title}</h3><p>{resource.description}</p></Link>
+          ))}
         </div>
+        <Link className="library-link" href="/resources">View the complete SBA life insurance resource library <span aria-hidden="true">→</span></Link>
       </section>
 
       <section className="faq-section" aria-labelledby="faq-heading">

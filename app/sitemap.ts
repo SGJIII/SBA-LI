@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const acceptingStates = new Set(getComplianceProfiles().filter((profile) => profile.availability === "accepting").map((profile) => profile.state));
   const routes = [
     "/",
+    "/about",
+    "/resources",
     ...SEO_ROUTES.filter((route) => {
       if (route.endsWith("-california")) return acceptingStates.has("CA");
       if (route.endsWith("-oregon")) return acceptingStates.has("OR");
@@ -18,8 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return routes.map((route, index) => ({
     url: new URL(route, origin).toString(),
-    lastModified: new Date("2026-08-26T00:00:00.000Z"),
-    changeFrequency: index === 0 ? "monthly" : "yearly",
-    priority: index === 0 ? 1 : route.startsWith("/collateral") || route.startsWith("/sba") ? 0.8 : 0.5,
+    lastModified: new Date("2026-08-27T00:00:00.000Z"),
+    changeFrequency: index === 0 || route === "/resources" ? "monthly" : "yearly",
+    priority: index === 0 ? 1 : route === "/resources" ? 0.9 : SEO_ROUTES.includes(route as (typeof SEO_ROUTES)[number]) ? 0.8 : 0.5,
   }));
 }

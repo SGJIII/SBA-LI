@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ContentFrontmatter } from "@/lib/types";
 import { JsonLd } from "./JsonLd";
 import { SiteHeader } from "./SiteHeader";
-import { getSiteUrl } from "@/lib/site-config";
+import { getSiteUrl, PRODUCER_NAME } from "@/lib/site-config";
 
 export function ContentPage({
   frontmatter,
@@ -19,6 +19,7 @@ export function ContentPage({
     description: frontmatter.description,
     dateModified: frontmatter.lastReviewed,
     mainEntityOfPage: url,
+    author: { "@type": "Person", name: PRODUCER_NAME, url: new URL("/about", getSiteUrl()).toString() },
     publisher: { "@type": "Organization", name: "Shoreline Brokerage Services LLC" },
   };
   const breadcrumbSchema = {
@@ -26,7 +27,8 @@ export function ContentPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: getSiteUrl().toString() },
-      { "@type": "ListItem", position: 2, name: frontmatter.title, item: url },
+      { "@type": "ListItem", position: 2, name: "Resources", item: new URL("/resources", getSiteUrl()).toString() },
+      { "@type": "ListItem", position: 3, name: frontmatter.title, item: url },
     ],
   };
 
@@ -37,11 +39,12 @@ export function ContentPage({
         <SiteHeader compact />
         <div className="content-hero-inner">
           <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Resource</span>
+            <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/resources">Resources</Link><span aria-hidden="true">/</span><span>Article</span>
           </nav>
           <p className="eyebrow">Borrower resource</p>
           <h1>{frontmatter.title}</h1>
-          <p>{frontmatter.description}</p>
+          <p className="content-description">{frontmatter.description}</p>
+          <p className="article-byline">Written and reviewed by <Link href="/about">{PRODUCER_NAME}</Link> · Updated {frontmatter.lastReviewed}</p>
         </div>
       </div>
       <main className="article-shell">
