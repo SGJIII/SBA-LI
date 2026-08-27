@@ -25,11 +25,11 @@ pnpm test:e2e
 
 ## Production activation
 
-Setting `NEXT_PUBLIC_LEAD_INTAKE_ENABLED=true` activates a strict build guard. `NEXT_PUBLIC_ACCEPTING_STATES` and `ACCEPTING_STATES` must contain the same comma-separated state list. The build requires public business details, authority and appointment approval for every accepting state, privacy/copy approval, a Calendly URL, and Twilio/Resend runtime configuration. CA and OR entity license numbers are required only when those states are activated. Secrets belong in Netlify environment variables only.
+Setting `NEXT_PUBLIC_LEAD_INTAKE_ENABLED=true` activates a strict build guard. `NEXT_PUBLIC_ACCEPTING_STATES` and `ACCEPTING_STATES` must contain the same comma-separated state list. The build requires public business details, authority and appointment approval for every accepting state, privacy/copy approval, and a Calendly URL. The initial launch uses Netlify Forms as the durable inbox; Twilio operator alerts and Resend acknowledgments are optional. CA and OR entity license numbers are required only when those states are activated. Secrets belong in Netlify environment variables only.
 
 For a Washington-only launch, both accepting-state variables must be `WA`. Keep both referral flags false; no contact fields are then shown and no contact data is retained for residents of other states. Referral intake has its own public/server flags and cannot activate without `REFERRAL_PROGRAM_APPROVED=true`.
 
-The generated Netlify form detector is ignored by Git and created during an enabled production build. Verified submissions trigger `netlify/functions/submission-created.ts` using Netlify's typed `formSubmitted` event.
+The generated Netlify form detector is ignored by Git and created during an enabled production build. Verified submissions trigger `netlify/functions/submission-created.ts` using Netlify's typed `formSubmitted` event. Optional Twilio and Resend notifications run only when their complete credential sets are configured; notification availability never controls whether Netlify retains the form record.
 
 ## Content review
 

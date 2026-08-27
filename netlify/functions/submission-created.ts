@@ -2,7 +2,7 @@ import type { FormSubmittedEvent, NetlifyFunction } from "@netlify/functions";
 import { Resend } from "resend";
 import twilio from "twilio";
 import { LOAN_LABELS, validateLeadSubmission } from "../../lib/lead";
-import { getAcknowledgmentIdempotencyKey } from "../../lib/notifications";
+import { getAcknowledgmentIdempotencyKey, getConfiguredNotificationChannels } from "../../lib/notifications";
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>'"]/g, (character) => ({
@@ -68,10 +68,12 @@ export default {
       return;
     }
 
-    const tasks: Array<{ name: "email" | "sms"; run: Promise<void> }> = [
-      { name: "email", run: sendAcknowledgment(event, parsed) },
-    ];
-    if (parsed.data.route === "direct") tasks.push({ name: "sms", run: sendOperatorAlert(parsed) });
+    const channels = getConfiguredNotificationChannels();
+    const tasks: Array<{ name: "email" | "sms"; run: Promise<void> }> = [];
+    if (channels.includes("email")) tasks.push({ name: "email", run: sendAcknowledgment(event, parsed) });
+    if (parsed.data.route === "direct" && channels.includes("sms")) {
+      tasks.push({ name: "sms", run: sendOperatorAlert(parsed) });
+    }
 
     const results = await Promise.allSettled(tasks.map((task) => task.run));
     const failures = results.flatMap((result, index) => result.status === "rejected" ? [tasks[index].name] : []);

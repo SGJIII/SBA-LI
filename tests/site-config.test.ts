@@ -26,8 +26,6 @@ describe("production compliance guard", () => {
       NEXT_PUBLIC_REFERRAL_INTAKE_ENABLED: "false", REFERRAL_INTAKE_ENABLED: "false",
       NEXT_PUBLIC_SITE_URL: "https://example.netlify.app", NEXT_PUBLIC_CALENDLY_URL: "https://calendly.com/example",
       NEXT_PUBLIC_BUSINESS_EMAIL: "hello@example.com", NEXT_PUBLIC_BUSINESS_PHONE: "+15555550111", NEXT_PUBLIC_BUSINESS_ADDRESS: "Approved address",
-      TWILIO_ACCOUNT_SID: "sid", TWILIO_AUTH_TOKEN: "token",
-      TWILIO_FROM_NUMBER: "+15555550112", TWILIO_TO_NUMBER: "+15555550113", RESEND_API_KEY: "key", RESEND_FROM_EMAIL: "hello@example.com",
       WA_AUTHORITY_APPROVED: "true", WA_APPOINTMENT_APPROVED: "true", COPY_COMPLIANCE_APPROVED: "true",
       PRIVACY_RETENTION_APPROVED: "true",
     };
@@ -40,8 +38,6 @@ describe("production compliance guard", () => {
       NEXT_PUBLIC_ACCEPTING_STATES: "WA,CA", ACCEPTING_STATES: "WA,CA",
       NEXT_PUBLIC_SITE_URL: "https://example.com", NEXT_PUBLIC_CALENDLY_URL: "https://calendly.com/example",
       NEXT_PUBLIC_BUSINESS_EMAIL: "hello@example.com", NEXT_PUBLIC_BUSINESS_PHONE: "+15555550111", NEXT_PUBLIC_BUSINESS_ADDRESS: "Approved address",
-      TWILIO_ACCOUNT_SID: "sid", TWILIO_AUTH_TOKEN: "token", TWILIO_FROM_NUMBER: "+15555550112",
-      TWILIO_TO_NUMBER: "+15555550113", RESEND_API_KEY: "key", RESEND_FROM_EMAIL: "hello@example.com",
       WA_AUTHORITY_APPROVED: "true", WA_APPOINTMENT_APPROVED: "true", COPY_COMPLIANCE_APPROVED: "true", PRIVACY_RETENTION_APPROVED: "true",
     };
     expect(getProductionReadinessErrors(env)).toEqual(expect.arrayContaining([

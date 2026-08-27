@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <h2>How information is used</h2>
       <p>Information submitted from an accepting state is used to respond to the request and coordinate an initial conversation. When referral intake is disabled, no contact information is requested or retained from other states.</p>
       <h2>Service providers</h2>
-      <p>When enabled, Netlify Forms stores the inquiry, Twilio sends a minimal alert to the operator, and Resend sends a transactional acknowledgment. Calendly is offered separately for scheduling. Each provider processes information under its own terms and privacy practices.</p>
+      <p>Netlify Forms stores the inquiry and may notify Shoreline of a verified submission. Calendly is offered separately for scheduling. Shoreline may later enable a transactional email or operator-notification provider. Each enabled provider processes information under its own terms and privacy practices.</p>
       <h2>Website analytics</h2>
       <p>This site uses Google Analytics to understand page visits, site navigation, device and browser categories, approximate geography, and successful inquiry submissions. Shoreline sends a form name and direct-or-referral route with a successful-submission event; it does not send the form&apos;s name, business name, email, phone number, loan range, closing date, or other entered fields to Google Analytics. Google processes analytics data under its <a href="https://policies.google.com/privacy">privacy policy</a>, and Google provides a <a href="https://tools.google.com/dlpage/gaoptout">browser opt-out add-on</a>.</p>
       <h2>Retention and requests</h2>

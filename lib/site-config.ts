@@ -115,12 +115,6 @@ export function getProductionReadinessErrors(env: Env): string[] {
     "NEXT_PUBLIC_BUSINESS_PHONE",
     "NEXT_PUBLIC_BUSINESS_ADDRESS",
     "ACCEPTING_STATES",
-    "TWILIO_ACCOUNT_SID",
-    "TWILIO_AUTH_TOKEN",
-    "TWILIO_FROM_NUMBER",
-    "TWILIO_TO_NUMBER",
-    "RESEND_API_KEY",
-    "RESEND_FROM_EMAIL",
   ];
   const approvals = [
     "COPY_COMPLIANCE_APPROVED",
