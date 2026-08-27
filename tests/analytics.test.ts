@@ -3,8 +3,11 @@ import {
   GOOGLE_ANALYTICS_ID,
   initializeGoogleAnalytics,
   trackLeadSubmission,
-  trackPageView,
 } from "@/lib/analytics";
+
+function commands() {
+  return (window.dataLayer ?? []).map((command) => Array.from(command as ArrayLike<unknown>));
+}
 
 describe("Google Analytics", () => {
   beforeEach(() => {
@@ -14,37 +17,30 @@ describe("Google Analytics", () => {
     document.title = "Test page";
   });
 
-  it("initializes once with automatic page views and advertising signals disabled", () => {
+  it("initializes once with Google's standard queue and advertising signals disabled", () => {
     initializeGoogleAnalytics();
     initializeGoogleAnalytics();
 
-    expect(window.dataLayer).toHaveLength(2);
-    expect(window.dataLayer?.[0]).toEqual(["js", expect.any(Date)]);
-    expect(window.dataLayer?.[1]).toEqual([
+    expect(commands()).toHaveLength(2);
+    expect(commands()[0]).toEqual(["js", expect.any(Date)]);
+    expect(commands()[1]).toEqual([
       "config",
       GOOGLE_ANALYTICS_ID,
       {
-        send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
       },
     ]);
   });
 
-  it("records page views and PII-free successful lead events", () => {
-    trackPageView("/resources");
+  it("records a PII-free successful lead event", () => {
     trackLeadSubmission("direct");
 
-    expect(window.dataLayer?.[2]).toEqual([
-      "event",
-      "page_view",
-      { page_path: "/resources", page_title: "Test page" },
-    ]);
-    expect(window.dataLayer?.[3]).toEqual([
+    expect(commands()[2]).toEqual([
       "event",
       "generate_lead",
       { form_name: "sba-life-insurance-lead", lead_route: "direct" },
     ]);
-    expect(JSON.stringify(window.dataLayer?.[3])).not.toMatch(/email|phone|fullName|businessName/i);
+    expect(JSON.stringify(commands()[2])).not.toMatch(/email|phone|fullName|businessName/i);
   });
 });

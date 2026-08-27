@@ -14,28 +14,20 @@ export function initializeGoogleAnalytics(): void {
   if (typeof window === "undefined") return;
 
   window.dataLayer ??= [];
-  window.gtag ??= (...args: unknown[]) => {
-    window.dataLayer?.push(args);
+  window.gtag ??= function gtag(): void {
+    // Google's gtag command queue expects the function's Arguments object.
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
   };
 
   if (window.shorelineGoogleAnalyticsInitialized) return;
 
   window.gtag("js", new Date());
   window.gtag("config", GOOGLE_ANALYTICS_ID, {
-    send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
   window.shorelineGoogleAnalyticsInitialized = true;
-}
-
-export function trackPageView(path: string): void {
-  if (typeof window === "undefined") return;
-  initializeGoogleAnalytics();
-  window.gtag?.("event", "page_view", {
-    page_path: path,
-    page_title: document.title,
-  });
 }
 
 export function trackLeadSubmission(route: "direct" | "referral-opt-in"): void {
