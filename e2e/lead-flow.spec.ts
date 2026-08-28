@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 const requiredRoutes = [
   "/about",
   "/resources",
+  "/sba-life-insurance-closing-planner",
   "/sba-7a-life-insurance-requirements",
   "/how-much-life-insurance-is-required-for-an-sba-loan",
   "/can-i-use-existing-life-insurance-for-an-sba-loan",
@@ -57,4 +58,19 @@ test("all required content routes render", async ({ request }) => {
     const response = await request.get(route);
     expect(response.ok(), `${route} should render`).toBe(true);
   }
+});
+
+test("closing planner creates a private checklist", async ({ page }) => {
+  await page.goto("/sba-life-insurance-closing-planner");
+  await page.getByText("The lender asked for a new policy", { exact: true }).click();
+  await page.getByText("$500,000–$1 million", { exact: true }).click();
+  await page.getByText("14–30 days", { exact: true }).click();
+  await page.getByText("No existing policy", { exact: true }).click();
+  await page.getByText("Not started", { exact: true }).click();
+  await page.getByRole("button", { name: "Build my checklist" }).click();
+  await expect(page.getByRole("heading", { name: "Sequence the underwriting and assignment work now." })).toBeVisible();
+  await expect(page.getByRole("list").filter({ hasText: "Keep the lender's written insurance condition" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Start a Washington inquiry" })).toHaveAttribute("href", "/#qualification");
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(results.violations).toEqual([]);
 });

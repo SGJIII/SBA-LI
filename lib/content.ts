@@ -6,6 +6,12 @@ export function defineFrontmatter<T extends ContentFrontmatter>(frontmatter: T):
 
 export const RESOURCE_ENTRIES = [
   {
+    category: "Interactive planner",
+    href: "/sba-life-insurance-closing-planner",
+    title: "Build an SBA life insurance closing plan",
+    description: "Answer five private, structured questions and generate a personalized coordination checklist.",
+  },
+  {
     category: "SBA requirements",
     href: "/sba-7a-life-insurance-requirements",
     title: "SBA 7(a) life insurance requirements",
@@ -50,6 +56,7 @@ export const RESOURCE_ENTRIES = [
 ] as const;
 
 export const SEO_ROUTES = [
+  "/sba-life-insurance-closing-planner",
   "/sba-7a-life-insurance-requirements",
   "/how-much-life-insurance-is-required-for-an-sba-loan",
   "/can-i-use-existing-life-insurance-for-an-sba-loan",

@@ -3,6 +3,7 @@ import {
   GOOGLE_ANALYTICS_ID,
   initializeGoogleAnalytics,
   trackLeadSubmission,
+  trackPlannerEvent,
 } from "@/lib/analytics";
 
 function commands() {
@@ -42,5 +43,16 @@ describe("Google Analytics", () => {
       { form_name: "sba-life-insurance-lead", lead_route: "direct" },
     ]);
     expect(JSON.stringify(commands()[2])).not.toMatch(/email|phone|fullName|businessName/i);
+  });
+
+  it("records planner engagement without answer values", () => {
+    trackPlannerEvent("planner_complete");
+
+    expect(commands()[2]).toEqual([
+      "event",
+      "planner_complete",
+      { tool_name: "sba-life-insurance-closing-planner" },
+    ]);
+    expect(JSON.stringify(commands()[2])).not.toMatch(/coverage|deadline|policy|assignment/i);
   });
 });

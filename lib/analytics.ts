@@ -38,3 +38,11 @@ export function trackLeadSubmission(route: "direct" | "referral-opt-in"): void {
     lead_route: route,
   });
 }
+
+export type PlannerEvent = "planner_start" | "planner_complete" | "checklist_download" | "inquiry_cta_click";
+
+export function trackPlannerEvent(event: PlannerEvent): void {
+  if (typeof window === "undefined") return;
+  initializeGoogleAnalytics();
+  window.gtag?.("event", event, { tool_name: "sba-life-insurance-closing-planner" });
+}

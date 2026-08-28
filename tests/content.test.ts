@@ -4,6 +4,7 @@ import { RESOURCE_ENTRIES, SEO_ROUTES } from "@/lib/content";
 describe("SEO content manifest", () => {
   it("contains every required borrower route", () => {
     expect(SEO_ROUTES).toEqual([
+      "/sba-life-insurance-closing-planner",
       "/sba-7a-life-insurance-requirements",
       "/how-much-life-insurance-is-required-for-an-sba-loan",
       "/can-i-use-existing-life-insurance-for-an-sba-loan",

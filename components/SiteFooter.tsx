@@ -18,6 +18,7 @@ export function SiteFooter() {
           </p>
         </div>
         <nav aria-label="Footer navigation">
+          <Link href="/sba-life-insurance-closing-planner">Planner</Link>
           <Link href="/resources">Resources</Link>
           <Link href="/about">About</Link>
           <Link href="/privacy">Privacy</Link>
