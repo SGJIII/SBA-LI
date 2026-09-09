@@ -31,10 +31,10 @@ export default function Home() {
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">For founders, families &amp; business owners</p>
-            <h1>Life insurance.<br />Liquidity.<br /><em>Legacy.</em></h1>
+            <h1>Liquidity.<br /><em>Legacy.</em></h1>
             <p className="hero-lede">You built something worth protecting. Bring your insurance, family liquidity and philanthropic goals into one coordinated conversation.</p>
             <div className="founder-actions">
-              <Link className="button-link" href="#contact">Start a conversation <span aria-hidden="true">↗</span></Link>
+              <Link className="button-link" href="#contact">Start a conversation</Link>
               <Link className="founder-secondary" href="#expertise">Explore our focus</Link>
             </div>
           </div>
@@ -47,7 +47,7 @@ export default function Home() {
               <li><span>02</span> Liquidity &amp; premium financing</li>
               <li><span>03</span> Charitable joint ventures</li>
             </ul>
-            <Link className="founder-secondary" href="/about">Meet Samuel Johnson <span aria-hidden="true">→</span></Link>
+            <Link className="founder-secondary" href="/about">Meet Samuel Johnson</Link>
           </aside>
         </div>
       </section>
@@ -69,7 +69,7 @@ export default function Home() {
           <p className="eyebrow">From idea to implementation</p>
           <h2 id="approach-heading">Your advisers.<br />Working from the same plan.</h2>
           <p>The difficult part is often the space between specialists. Shoreline helps clarify the insurance objective, organize the outstanding questions and keep the case moving across the people responsible for each decision.</p>
-          <Link className="text-link" href="/about">Our background &amp; approach <span aria-hidden="true">→</span></Link>
+          <Link className="text-link" href="/about">Our background &amp; approach</Link>
         </div>
         <div className="principles-list">
           <article><p>01</p><h3>Define the objective</h3><span>Understand what the family or business needs, the timing and the commitments already in place.</span></article>
@@ -86,8 +86,8 @@ export default function Home() {
           <p>We also welcome introductions from family-office teams, estate attorneys, CPAs and private bankers looking for an insurance implementation partner.</p>
         </div>
         <div className="founder-contact-options">
-          {siteConfig.calendlyUrl && <ContactLink className="button-link" href={siteConfig.calendlyUrl} destination="calendar" enabled={siteConfig.indexable}>Arrange an introduction <span aria-hidden="true">↗</span></ContactLink>}
-          {siteConfig.publicEmail && <ContactLink className="text-link" href={`mailto:${siteConfig.publicEmail}`} destination="email" enabled={siteConfig.indexable}>Email Samuel <span aria-hidden="true">→</span></ContactLink>}
+          {siteConfig.calendlyUrl && <ContactLink className="button-link" href={siteConfig.calendlyUrl} destination="calendar" enabled={siteConfig.indexable}>Arrange an introduction</ContactLink>}
+          {siteConfig.publicEmail && <ContactLink className="text-link" href={`mailto:${siteConfig.publicEmail}`} destination="email" enabled={siteConfig.indexable}>Email Samuel</ContactLink>}
           {!siteConfig.calendlyUrl && !siteConfig.publicEmail && <p>Contact details will appear when this site is published.</p>}
           <p className="contact-scope">Initial conversations establish fit and availability. Direct insurance inquiries are currently limited to Washington; other jurisdictions require separate verification before insurance services can be offered.</p>
           <p className="contact-scope">Please do not send medical information, account details or confidential client documents by email or through scheduling tools.</p>
@@ -114,7 +114,7 @@ export default function Home() {
       </section>
       <section className="founder-scope">
         <p>Shoreline Brokerage Services LLC is an insurance brokerage, not a law firm, tax adviser, investment adviser or lender. Planning topics are educational; implementation depends on the individual circumstances and the applicable specialists, insurers and lenders.</p>
-        <Link href="/disclosures">Licensing &amp; disclosures <span aria-hidden="true">→</span></Link>
+        <Link href="/disclosures">Licensing &amp; disclosures</Link>
       </section>
     </main>
   );

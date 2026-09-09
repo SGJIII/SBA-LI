@@ -84,10 +84,10 @@ export default function ClosingPlannerPage() {
         <section className="planner-sources">
           <div><p className="eyebrow">Continue your research</p><h2>Read the requirement behind the checklist.</h2></div>
           <div className="planner-source-links">
-            <Link href="/sba-7a-life-insurance-requirements">SBA 7(a) life insurance requirements <span aria-hidden="true">→</span></Link>
-            <Link href="/can-i-use-existing-life-insurance-for-an-sba-loan">Using an existing policy <span aria-hidden="true">→</span></Link>
-            <Link href="/collateral-assignment-vs-beneficiary-for-sba-loan">Assignment vs. beneficiary status <span aria-hidden="true">→</span></Link>
-            <Link href="/how-fast-can-i-get-life-insurance-for-a-business-loan">Timing factors <span aria-hidden="true">→</span></Link>
+            <Link href="/sba-7a-life-insurance-requirements">SBA 7(a) life insurance requirements</Link>
+            <Link href="/can-i-use-existing-life-insurance-for-an-sba-loan">Using an existing policy</Link>
+            <Link href="/collateral-assignment-vs-beneficiary-for-sba-loan">Assignment vs. beneficiary status</Link>
+            <Link href="/how-fast-can-i-get-life-insurance-for-a-business-loan">Timing factors</Link>
           </div>
         </section>
       </main>

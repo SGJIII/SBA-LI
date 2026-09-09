@@ -56,7 +56,6 @@ export default function ResourcesPage() {
               <span className="resource-category">{resource.category}</span>
               <h2>{resource.title}</h2>
               <p>{resource.description}</p>
-              <span className="resource-arrow" aria-hidden="true">→</span>
             </Link>
           ))}
         </div>

@@ -15,12 +15,20 @@ afterEach(() => {
 describe("Founder positioning", () => {
   it("leads with broader planning and preserves the SBA inquiry target", () => {
     render(<Home />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Life insurance.Liquidity.Legacy.");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Liquidity.Legacy.");
+    expect(screen.getByRole("heading", { level: 1 })).not.toHaveTextContent(/insurance/i);
     expect(screen.getByRole("heading", { name: "Large-case life insurance" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Charitable joint ventures" })).toBeInTheDocument();
     expect(document.getElementById("qualification")).toHaveTextContent("Existing SBA inquiry");
     expect(document.getElementById("contact")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Build a closing checklist" })).toHaveAttribute("href", "/sba-life-insurance-closing-planner");
+  });
+
+  it("uses plain-text calls to action without decorative symbols", () => {
+    render(<Home />);
+    for (const link of screen.getAllByRole("link")) {
+      expect(link).not.toHaveTextContent(/[↗→\p{Extended_Pictographic}]/u);
+    }
   });
 
   it("does not track contact clicks in previews", () => {
