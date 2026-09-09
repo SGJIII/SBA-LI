@@ -21,7 +21,7 @@ const requiredRoutes = [
 
 test("preview is noindex, accessible, and submission-disabled", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Liquidity\.\s*Legacy\./ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Life\.\s*Liquidity\.\s*Legacy\./ })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.locator('form[name="sba-life-insurance-lead"]')).not.toHaveAttribute("data-netlify");
   const results = await new AxeBuilder({ page }).analyze();

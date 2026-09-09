@@ -31,7 +31,7 @@ export default function Home() {
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">For founders, families &amp; business owners</p>
-            <h1>Liquidity.<br /><em>Legacy.</em></h1>
+            <h1>Life.<br />Liquidity.<br /><em>Legacy.</em></h1>
             <p className="hero-lede">You built something worth protecting. Bring your insurance, family liquidity and philanthropic goals into one coordinated conversation.</p>
             <div className="founder-actions">
               <Link className="button-link" href="#contact">Start a conversation</Link>

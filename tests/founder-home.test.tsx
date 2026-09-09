@@ -15,7 +15,7 @@ afterEach(() => {
 describe("Founder positioning", () => {
   it("leads with broader planning and preserves the SBA inquiry target", () => {
     render(<Home />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Liquidity.Legacy.");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Life.Liquidity.Legacy.");
     expect(screen.getByRole("heading", { level: 1 })).not.toHaveTextContent(/insurance/i);
     expect(screen.getByRole("heading", { name: "Large-case life insurance" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Charitable joint ventures" })).toBeInTheDocument();
