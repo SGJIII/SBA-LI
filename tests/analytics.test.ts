@@ -3,6 +3,7 @@ import {
   GOOGLE_ANALYTICS_ID,
   initializeGoogleAnalytics,
   trackLeadSubmission,
+  trackContactClick,
   trackPlannerEvent,
 } from "@/lib/analytics";
 
@@ -43,6 +44,16 @@ describe("Google Analytics", () => {
       { form_name: "sba-life-insurance-lead", lead_route: "direct" },
     ]);
     expect(JSON.stringify(commands()[2])).not.toMatch(/email|phone|fullName|businessName/i);
+  });
+
+  it("records contact intent separately from a completed lead", () => {
+    trackContactClick("calendar");
+    expect(commands()[2]).toEqual([
+      "event",
+      "contact_click",
+      { contact_method: "calendar" },
+    ]);
+    expect(JSON.stringify(commands())).not.toContain("generate_lead");
   });
 
   it("records planner engagement without answer values", () => {

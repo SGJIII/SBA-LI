@@ -10,21 +10,21 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: "Washington SBA Loan Life Insurance | Shoreline", template: "%s | Shoreline" },
-  description: "Washington guidance for lender-requested SBA loan life insurance, accelerated underwriting options, and collateral assignment coordination.",
+  title: { default: "Life Insurance, Liquidity & Legacy | Shoreline", template: "%s | Shoreline" },
+  description: "Insurance-led planning for founders and business owners, including large-case life insurance, liquidity, premium financing and charitable joint ventures.",
   applicationName: "Shoreline Brokerage Services",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Shoreline Brokerage Services",
-    title: "Washington SBA Loan Life Insurance",
-    description: "Practical Washington guidance for lender-requested life insurance and collateral assignment.",
+    title: "Life Insurance, Liquidity & Legacy",
+    description: "Life insurance and coordinated planning for founders, families and business owners.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Washington SBA Loan Life Insurance",
-    description: "Practical Washington guidance for lender-requested life insurance and collateral assignment.",
+    title: "Life Insurance, Liquidity & Legacy",
+    description: "Life insurance and coordinated planning for founders, families and business owners.",
   },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }

@@ -2,127 +2,119 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { QualificationForm } from "@/components/QualificationForm";
 import { SiteHeader } from "@/components/SiteHeader";
-import { RESOURCE_ENTRIES } from "@/lib/content";
-import { getComplianceProfiles, getSiteUrl, LEGAL_ENTITY, siteConfig } from "@/lib/site-config";
+import { ContactLink } from "@/components/ContactLink";
+import { getSiteUrl, LEGAL_ENTITY, siteConfig } from "@/lib/site-config";
 
 export default function Home() {
-  const profiles = getComplianceProfiles();
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "InsuranceAgency",
+    "@id": new URL("/#organization", getSiteUrl()).toString(),
     name: LEGAL_ENTITY,
     url: getSiteUrl().toString(),
-    description: "Washington insurance brokerage guidance for business borrowers navigating lender-requested SBA loan life insurance.",
+    description: "Life insurance and insurance-led planning coordination for founders and business owners.",
     areaServed: { "@type": "State", name: "Washington" },
     ...(siteConfig.publicEmail ? { email: siteConfig.publicEmail } : {}),
     ...(siteConfig.publicPhone ? { telephone: siteConfig.publicPhone } : {}),
   };
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Shoreline Brokerage Services",
-    alternateName: "Shoreline",
-    url: getSiteUrl().toString(),
-  };
 
   return (
-    <main>
-      <JsonLd data={[organizationSchema, websiteSchema]} />
-      <section className="hero-shell">
+    <main className="founder-home">
+      <JsonLd data={[organizationSchema, {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Shoreline Brokerage Services",
+        url: getSiteUrl().toString(),
+      }]} />
+      <section className="hero-shell founder-hero">
         <SiteHeader />
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Washington SBA loan life insurance</p>
-            <h1>Life insurance for Washington SBA loan closings.</h1>
-            <p className="hero-lede">
-              Understand lender-requested coverage, possible accelerated underwriting,
-              and collateral assignment with a Washington-licensed insurance producer.
-              Availability and timing remain subject to carrier and lender requirements.
-            </p>
-            <div className="trust-row" aria-label="States being prepared for direct service">
-              <span>WA</span>
-              <p>Washington first. Additional states added only after approval.</p>
+            <p className="eyebrow">For founders, families &amp; business owners</p>
+            <h1>Life insurance.<br />Liquidity.<br /><em>Legacy.</em></h1>
+            <p className="hero-lede">You built something worth protecting. Bring your insurance, family liquidity and philanthropic goals into one coordinated conversation.</p>
+            <div className="founder-actions">
+              <Link className="button-link" href="#contact">Start a conversation <span aria-hidden="true">↗</span></Link>
+              <Link className="founder-secondary" href="#expertise">Explore our focus</Link>
             </div>
-            <p className="hero-fine-print">Approval, coverage amount, and timing are never guaranteed.</p>
           </div>
-          <QualificationForm
-            leadIntakeEnabled={siteConfig.leadIntakeEnabled}
-            siteIsLive={siteConfig.indexable}
-            configuredStates={siteConfig.configuredStates}
-            referralIntakeEnabled={siteConfig.referralIntakeEnabled}
-          />
+          <aside className="founder-note" aria-labelledby="founder-note-title">
+            <p className="eyebrow">Independent brokerage. Connected thinking.</p>
+            <h2 id="founder-note-title">A policy should fit the plan.<br />Not the other way around.</h2>
+            <p>Shoreline brings an insurance perspective to complex planning, working alongside your existing legal, tax, investment and financing advisers.</p>
+            <ul>
+              <li><span>01</span> Large-case life insurance</li>
+              <li><span>02</span> Liquidity &amp; premium financing</li>
+              <li><span>03</span> Charitable joint ventures</li>
+            </ul>
+            <Link className="founder-secondary" href="/about">Meet Samuel Johnson <span aria-hidden="true">→</span></Link>
+          </aside>
         </div>
       </section>
 
-      <section className="process-section" id="process">
+      <section className="process-section" id="expertise" aria-labelledby="expertise-heading">
         <div className="section-heading">
-          <div>
-            <p className="eyebrow">A focused process</p>
-            <h2>From a lender request to a carrier decision.</h2>
-          </div>
-          <p>Shoreline helps organize the insurance process while the lender and carrier retain control of their requirements and decisions.</p>
+          <div><p className="eyebrow">Our focus</p><h2 id="expertise-heading">Complex circumstances.<br />A clear place to start.</h2></div>
+          <p>For owners whose wealth, businesses and family priorities do not fit a standard insurance checklist.</p>
         </div>
         <div className="process-grid">
-          <article><span>01</span><h3>Share the timeline</h3><p>Start with the loan range, expected closing date, and state of residence—never medical records or financial documents in this form.</p></article>
-          <article><span>02</span><h3>Review available paths</h3><p>Accelerated or no-exam options can depend on age, health, coverage amount, carrier rules, and state availability.</p></article>
-          <article><span>03</span><h3>Coordinate next steps</h3><p>When a path is available, Shoreline helps coordinate the borrower, lender, carrier, and collateral-assignment paperwork.</p></article>
+          <article><span>01 / Protection</span><h3>Large-case life insurance</h3><p>Life insurance in the context of estate liquidity, family protection, business succession and existing coverage. Start with the purpose, then coordinate design, underwriting and implementation.</p></article>
+          <article><span>02 / Capital</span><h3>Liquidity &amp; financing</h3><p>Explore how insurance funding fits with your broader balance sheet. Where relevant, coordinate evaluation of premium-financing proposals, including Swiss-bank arrangements, with your banking and advisory team.</p><p>Compare borrowing costs, collateral requirements and exit options, not just an initial illustration.</p></article>
+          <article><span>03 / Purpose</span><h3>Charitable joint ventures</h3><p>Explore how individual and charitable ownership, governance and insurance can fit within a philanthropic plan. Shoreline contributes implementation experience while your legal and tax advisers determine the structure and its treatment.</p></article>
         </div>
       </section>
 
-      <section className="clarity-section">
+      <section className="clarity-section" id="approach" aria-labelledby="approach-heading">
         <div className="clarity-card">
-          <p className="eyebrow">Built for a time-sensitive requirement</p>
-          <h2>A clear plan, without a false promise.</h2>
-          <p>Some cases move quickly and others require traditional underwriting. A useful first conversation identifies the lender deadline, coverage need, available underwriting paths, and documentation still outstanding.</p>
-          <Link className="text-link" href="/how-fast-can-i-get-life-insurance-for-a-business-loan">Understand the timing factors <span aria-hidden="true">→</span></Link>
+          <p className="eyebrow">From idea to implementation</p>
+          <h2 id="approach-heading">Your advisers.<br />Working from the same plan.</h2>
+          <p>The difficult part is often the space between specialists. Shoreline helps clarify the insurance objective, organize the outstanding questions and keep the case moving across the people responsible for each decision.</p>
+          <Link className="text-link" href="/about">Our background &amp; approach <span aria-hidden="true">→</span></Link>
         </div>
         <div className="principles-list">
-          <article><p>01</p><h3>Lender-led requirements</h3><span>The lender decides what evidence and assignment it will accept.</span></article>
-          <article><p>02</p><h3>Carrier-led underwriting</h3><span>The insurer decides eligibility, coverage, pricing, and processing time.</span></article>
-          <article><p>03</p><h3>Borrower-centered coordination</h3><span>Shoreline focuses on clear next steps and appropriate follow-through.</span></article>
+          <article><p>01</p><h3>Define the objective</h3><span>Understand what the family or business needs, the timing and the commitments already in place.</span></article>
+          <article><p>02</p><h3>Connect the specialists</h3><span>Identify what the insurance, legal, tax and financing teams need to resolve together.</span></article>
+          <article><p>03</p><h3>Carry it through</h3><span>Coordinate underwriting, documentation and implementation, with clear responsibilities and follow-through.</span></article>
         </div>
       </section>
 
-      <section className="resource-section">
-        <div className="section-heading">
-          <div><p className="eyebrow">Borrower library</p><h2>Start with the question your lender raised.</h2></div>
-          <p>Source-backed guidance for the requirement, coverage amount, existing policies, assignment, and closing timeline.</p>
-        </div>
-        <div className="resource-grid">
-          {RESOURCE_ENTRIES.slice(0, 6).map((resource) => (
-            <Link href={resource.href} key={resource.href}><span>{resource.category}</span><h3>{resource.title}</h3><p>{resource.description}</p></Link>
-          ))}
-        </div>
-        <Link className="library-link" href="/resources">View the complete SBA life insurance resource library <span aria-hidden="true">→</span></Link>
-      </section>
-
-      <section className="faq-section" aria-labelledby="faq-heading">
-        <div className="section-heading">
-          <div><p className="eyebrow">Washington borrower questions</p><h2 id="faq-heading">What to know before choosing an underwriting path.</h2></div>
-          <p>Start with the lender&apos;s written requirement. A producer can help coordinate the process, but the lender and carrier make the controlling decisions.</p>
-        </div>
-        <div className="faq-list">
-          <details><summary>Does every SBA 7(a) loan require life insurance?</summary><p>No. The lender evaluates the transaction under the governing SBA guidance and should identify whether coverage is required, whose life must be insured, and what evidence it will accept.</p></details>
-          <details><summary>Can an existing policy satisfy the lender?</summary><p>Possibly. Ask the lender whether it will consider the policy, required amount and duration, ownership, beneficiaries, and a collateral assignment. The carrier must also be able to record an acceptable assignment.</p></details>
-          <details><summary>Can I qualify without a medical exam?</summary><p>Accelerated or no-exam pathways may be available, but they still involve underwriting. A carrier may request an exam, records, financial evidence, or a traditional review.</p></details>
-          <details><summary>How quickly can collateral assignment be completed?</summary><p>Timing varies across underwriting, policy issuance, assignment processing, and lender review. No approval or closing date can be guaranteed.</p></details>
-        </div>
-      </section>
-
-      <section className="compliance-section" aria-labelledby="license-heading">
+      <section className="founder-contact process-section" id="contact" aria-labelledby="contact-heading">
         <div>
-          <p className="eyebrow">Licensing transparency</p>
-          <h2 id="license-heading">Verified facts, shown plainly.</h2>
-          <p>Shoreline&apos;s Washington insurance producer licenses are active. California and Oregon remain unavailable until their separate business-entity, carrier-readiness, disclosure, and approval gates are documented.</p>
+          <p className="eyebrow">Founders &amp; professional advisers</p>
+          <h2 id="contact-heading">Start with the question<br />you are trying to solve.</h2>
+          <p>Considering a substantial life-insurance case? Working through a family liquidity or philanthropic planning question? Let&apos;s establish whether there is a useful fit.</p>
+          <p>We also welcome introductions from family-office teams, estate attorneys, CPAs and private bankers looking for an insurance implementation partner.</p>
         </div>
-        <div className="compliance-list">
-          {profiles.map((profile) => (
-            <article key={profile.state}>
-              <span>{profile.state}</span>
-              <div><h3>{profile.stateName}</h3><p>{profile.disclosure}</p></div>
-            </article>
-          ))}
+        <div className="founder-contact-options">
+          {siteConfig.calendlyUrl && <ContactLink className="button-link" href={siteConfig.calendlyUrl} destination="calendar" enabled={siteConfig.indexable}>Arrange an introduction <span aria-hidden="true">↗</span></ContactLink>}
+          {siteConfig.publicEmail && <ContactLink className="text-link" href={`mailto:${siteConfig.publicEmail}`} destination="email" enabled={siteConfig.indexable}>Email Samuel <span aria-hidden="true">→</span></ContactLink>}
+          {!siteConfig.calendlyUrl && !siteConfig.publicEmail && <p>Contact details will appear when this site is published.</p>}
+          <p className="contact-scope">Initial conversations establish fit and availability. Direct insurance inquiries are currently limited to Washington; other jurisdictions require separate verification before insurance services can be offered.</p>
+          <p className="contact-scope">Please do not send medical information, account details or confidential client documents by email or through scheduling tools.</p>
         </div>
+      </section>
+
+      <section className="founder-sba process-section" aria-labelledby="sba-heading">
+        <div className="founder-sba-intro">
+          <p className="eyebrow">Also serving business borrowers</p>
+          <h2 id="sba-heading">Life insurance for an SBA loan?</h2>
+          <p>Our Washington borrower service remains available. Understand your lender&apos;s requirement, prepare for underwriting and coordinate collateral assignment.</p>
+          <div className="inline-links">
+            <Link className="button-link" href="/sba-life-insurance-closing-planner">Build a closing checklist</Link>
+            <Link className="text-link" href="/resources">Read borrower guides</Link>
+          </div>
+          <p className="contact-scope">The lender and carrier determine coverage requirements, eligibility, timing and assignment acceptance.</p>
+        </div>
+        <QualificationForm
+          leadIntakeEnabled={siteConfig.leadIntakeEnabled}
+          siteIsLive={siteConfig.indexable}
+          configuredStates={siteConfig.configuredStates}
+          referralIntakeEnabled={siteConfig.referralIntakeEnabled}
+        />
+      </section>
+      <section className="founder-scope">
+        <p>Shoreline Brokerage Services LLC is an insurance brokerage, not a law firm, tax adviser, investment adviser or lender. Planning topics are educational; implementation depends on the individual circumstances and the applicable specialists, insurers and lenders.</p>
+        <Link href="/disclosures">Licensing &amp; disclosures <span aria-hidden="true">→</span></Link>
       </section>
     </main>
   );

@@ -12,10 +12,10 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
         </span>
       </Link>
       <nav aria-label="Primary navigation">
-        <Link href="/sba-life-insurance-closing-planner">Planner</Link>
-        <Link href="/resources">Resources</Link>
+        <Link href="/#expertise">Our focus</Link>
+        <Link href="/resources">SBA resources</Link>
         <Link href="/about">About</Link>
-        <Link className="nav-cta" href="/#qualification">Check availability</Link>
+        <Link className="nav-cta" href="/#contact">Let’s talk</Link>
       </nav>
     </header>
   );

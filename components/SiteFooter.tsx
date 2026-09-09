@@ -14,11 +14,12 @@ export function SiteFooter() {
             <p className="footer-brand">{LEGAL_ENTITY}</p>
           </div>
           <p className="footer-copy">
-            Educational guidance for business borrowers navigating lender-requested life insurance.
+            Life insurance and connected planning for founders, families and business owners.
           </p>
         </div>
         <nav aria-label="Footer navigation">
-          <Link href="/sba-life-insurance-closing-planner">Planner</Link>
+          <Link href="/#expertise">Our focus</Link>
+          <Link href="/sba-life-insurance-closing-planner">SBA planner</Link>
           <Link href="/resources">Resources</Link>
           <Link href="/about">About</Link>
           <Link href="/privacy">Privacy</Link>
@@ -44,7 +45,7 @@ export function SiteFooter() {
             : "Principal place of business will be published before lead intake is activated."}
         </p>
         <p>
-          Not affiliated with or endorsed by the U.S. Small Business Administration or any lender.
+          Insurance brokerage services only. Not a law firm, tax adviser, investment adviser or lender. Not affiliated with or endorsed by the U.S. Small Business Administration or any lender.
           Coverage, eligibility, underwriting, timing, and collateral assignment are determined by the applicable carrier and lender.
         </p>
         <p>© {new Date().getFullYear()} {LEGAL_ENTITY}. {siteConfig.leadIntakeEnabled ? `Direct inquiries are accepted only in ${siteConfig.acceptingStates.join(", ")}.` : siteConfig.indexable ? "Washington educational service is live; online intake is temporarily paused." : "Review preview; applications are not being accepted."}</p>

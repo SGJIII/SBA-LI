@@ -357,3 +357,39 @@ h1 { max-width: 720px; margin: 0; font-size: clamp(3.35rem, 6.2vw, 6.25rem); lin
   .planner-caution { background: #f4f0e8; border-color: #664817; }
   .planner-result-actions { display: none; }
 }
+
+.founder-hero h1 em { color: #e2c58e; font-weight: 400; }
+.founder-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2.5rem; }
+.founder-actions .button-link { background: #e2c58e; color: var(--deep); border-color: #e2c58e; font-size: .95rem; }
+.founder-secondary { color: #f8f3e9; font-size: .95rem; text-decoration: underline; text-underline-offset: .35rem; }
+.founder-note { padding: 2.5rem 0 2.5rem 2.5rem; border-left: 1px solid rgba(226,197,142,.4); }
+.founder-note h2 { font-size: clamp(2rem, 3vw, 3rem); line-height: 1.15; margin: 0 0 1.5rem; }
+.founder-note > p:not(.eyebrow) { color: #c7d6d3; font-size: 1rem; line-height: 1.75; }
+.founder-note ul { padding: 0; margin: 2rem 0; list-style: none; }
+.founder-note li { border-top: 1px solid rgba(255,255,255,.18); padding: 1rem 0; font-size: 1rem; }
+.founder-note li span { color: #e2c58e; margin-right: 1rem; font-size: .875rem; }
+.founder-home .eyebrow, .founder-home .process-grid article > span { font-size: .875rem; letter-spacing: .12em; }
+.founder-home .process-grid p, .founder-home .section-heading > p, .founder-home .clarity-card > p:not(.eyebrow), .founder-home .principles-list span { font-size: 1rem; line-height: 1.75; }
+.founder-contact, .founder-sba { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; }
+.founder-contact h2, .founder-sba h2 { margin: 0; font-size: clamp(2.4rem, 4.4vw, 4.4rem); line-height: 1.08; letter-spacing: -.03em; }
+.founder-contact p:not(.eyebrow), .founder-sba-intro > p:not(.eyebrow) { color: var(--muted); line-height: 1.75; font-size: 1rem; }
+.founder-contact-options { padding: 2rem; border: 1px solid var(--line); display: flex; align-items: flex-start; flex-direction: column; gap: 1.2rem; }
+.founder-contact-options .button-link, .founder-contact-options .text-link, .founder-sba .inline-links { font-size: 1rem; }
+.founder-home .contact-scope { margin: 0; font-size: .875rem !important; line-height: 1.7; }
+.founder-sba { background: #e9e2d4; border-top: 1px solid var(--line); }
+.founder-sba .intake-card { width: 100%; box-shadow: none; }
+.founder-sba .inline-links { flex-wrap: wrap; margin-bottom: 2rem; }
+.founder-sba .contact-scope { margin-top: 2rem; }
+.founder-scope { padding: 2rem max(6vw, calc((100vw - 1180px)/2)); font-size: .875rem; color: var(--muted); line-height: 1.7; }
+.founder-scope p { max-width: 1050px; }
+.founder-scope a { text-decoration: underline; text-underline-offset: .2rem; }
+#expertise, #approach, #contact { scroll-margin-top: 2rem; }
+@media (max-width: 940px) {
+  .founder-contact, .founder-sba { grid-template-columns: 1fr; }
+  .founder-note { padding: 2rem 0 0; border-left: 0; border-top: 1px solid rgba(226,197,142,.4); max-width: 720px; }
+}
+@media (max-width: 700px) {
+  .founder-hero h1 { font-size: clamp(2.65rem, 10vw, 4.5rem); }
+  .founder-contact-options { padding: 1.5rem; }
+  .founder-home .eyebrow { line-height: 1.6; }
+}

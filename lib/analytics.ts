@@ -46,3 +46,9 @@ export function trackPlannerEvent(event: PlannerEvent): void {
   initializeGoogleAnalytics();
   window.gtag?.("event", event, { tool_name: "sba-life-insurance-closing-planner" });
 }
+
+export function trackContactClick(destination: "calendar" | "email"): void {
+  if (typeof window === "undefined") return;
+  initializeGoogleAnalytics();
+  window.gtag?.("event", "contact_click", { contact_method: destination });
+}

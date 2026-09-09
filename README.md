@@ -1,6 +1,6 @@
-# Shoreline SBA Life Insurance
+# Shoreline Brokerage Services
 
-Next.js App Router site for Shoreline Brokerage Services LLC. Production activation is state-specific; Washington is the first planned accepting state, while California and Oregon remain unavailable until their separate gates are complete.
+Next.js App Router site for Shoreline Brokerage Services LLC. The homepage presents large-case life insurance, liquidity and financing coordination, and charitable joint ventures. SBA education, the closing planner and the original Washington intake remain available. Production activation is state-specific; Washington is the first planned accepting state, while California and Oregon remain unavailable until their separate gates are complete.
 
 ## Local development
 
@@ -34,3 +34,9 @@ The generated Netlify form detector is ignored by Git and created during an enab
 ## Content review
 
 The MDX borrower resources were reviewed against SBA SOP 50 10 version 8 on August 26, 2026. Re-review them against version 8.1 before its October 1, 2026 effective date.
+
+## Founder-positioning release
+
+The primary introduction uses the existing approved Calendly and email configuration. General introductions establish fit; the site does not expand state insurance authority. The original SBA inquiry remains at `/#qualification`, with its existing state gates and Netlify submission endpoint unchanged.
+
+`contact_click` measures calendar/email link intent using only a fixed contact-method value. It does not mean a meeting was booked and is not a successful lead. `generate_lead` remains reserved for a successful SBA form submission. GA4 key-event configuration and Calendly booking completion require separate verification; this release does not claim or manufacture conversions.
