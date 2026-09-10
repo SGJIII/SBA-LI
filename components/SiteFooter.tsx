@@ -21,6 +21,7 @@ export function SiteFooter() {
           <Link href="/#expertise">Our focus</Link>
           <Link href="/sba-life-insurance-closing-planner">SBA planner</Link>
           <Link href="/resources">Resources</Link>
+          <Link href="/jv-foundation">JV Foundation</Link>
           <Link href="/about">About</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>

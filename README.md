@@ -33,6 +33,10 @@ The generated Netlify form detector is ignored by Git and created during an enab
 
 ## Content review
 
+The JV Foundation category and full guide are at `/jv-foundation` and `/jv-foundation/guide`. The canonical manuscript and source register live in `lib/jv-foundation-guide.json`; both the server-rendered web edition and PDF use this content. The category is an editorial label, not a legal entity or tax status. The publication contains public authorities and original educational analysis, not confidential opinions or client records.
+
+After editing the manuscript, run `python3 scripts/build-jv-foundation-pdf.py` in an environment with ReportLab installed. Render and visually check every PDF page, then commit `public/downloads/jv-foundation-guide.pdf` with the manuscript. The PDF is a checked-in asset and does not add a Python dependency to Netlify builds. Update publication metadata and sitemap dates only after substantive review. Run `pnpm test`, `pnpm lint`, `pnpm typecheck` and the production build before release. Web search stays local to the browser and does not transmit reader queries; the full article remains readable and crawlable without JavaScript. Search-engine indexing itself is not guaranteed by deployment.
+
 The MDX borrower resources were reviewed against SBA SOP 50 10 version 8 on August 26, 2026. Re-review them against version 8.1 before its October 1, 2026 effective date.
 
 ## Founder-positioning release

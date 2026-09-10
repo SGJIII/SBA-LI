@@ -13,7 +13,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
       </Link>
       <nav aria-label="Primary navigation">
         <Link href="/#expertise">Our focus</Link>
-        <Link href="/resources">SBA resources</Link>
+        <Link href="/resources">Resources</Link>
         <Link href="/about">About</Link>
         <Link className="nav-cta" href="/#contact">Let’s talk</Link>
       </nav>

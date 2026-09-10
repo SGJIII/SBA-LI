@@ -78,6 +78,11 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="guide-feature home-guide" aria-labelledby="home-guide-heading">
+        <div><p className="eyebrow">JV Foundation</p><h2 id="home-guide-heading">Understand the structure.<br />Ask better questions.</h2><p>A source-backed guide to charitable joint ventures, governance, family liquidity and life insurance. Written for the conversation with your independent advisers.</p></div>
+        <div className="guide-actions"><Link className="button-link" href="/jv-foundation/guide">Read the guide</Link><Link className="text-link" href="/jv-foundation">Explore JV Foundation</Link></div>
+      </section>
+
       <section className="founder-contact process-section" id="contact" aria-labelledby="contact-heading">
         <div>
           <p className="eyebrow">Founders &amp; professional advisers</p>
