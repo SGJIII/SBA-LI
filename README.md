@@ -1,6 +1,6 @@
 # Shoreline Brokerage Services
 
-Next.js App Router site for Shoreline Brokerage Services LLC. The homepage presents large-case life insurance, liquidity and financing coordination, and charitable joint ventures. SBA education, the closing planner and the original Washington intake remain available. Production activation is state-specific; Washington is the first planned accepting state, while California and Oregon remain unavailable until their separate gates are complete.
+Next.js App Router site for Shoreline Brokerage Services LLC. The homepage presents personal and business life insurance services and existing coverage review. SBA education, the closing planner and the original Washington intake remain available. Production activation is state-specific; Washington is the first planned accepting state, while California and Oregon remain unavailable until their separate gates are complete.
 
 ## Local development
 
@@ -33,13 +33,11 @@ The generated Netlify form detector is ignored by Git and created during an enab
 
 ## Content review
 
-The JV Foundation category and full guide are at `/jv-foundation` and `/jv-foundation/guide`. The canonical manuscript and source register live in `lib/jv-foundation-guide.json`; both the server-rendered web edition and PDF use this content. The category is an editorial label, not a legal entity or tax status. The publication contains public authorities and original educational analysis, not confidential opinions or client records.
-
-After editing the manuscript, run `python3 scripts/build-jv-foundation-pdf.py` in an environment with ReportLab installed. Render and visually check every PDF page, then commit `public/downloads/jv-foundation-guide.pdf` with the manuscript. The PDF is a checked-in asset and does not add a Python dependency to Netlify builds. Update publication metadata and sitemap dates only after substantive review. Run `pnpm test`, `pnpm lint`, `pnpm typecheck` and the production build before release. Web search stays local to the browser and does not transmit reader queries; the full article remains readable and crawlable without JavaScript. Search-engine indexing itself is not guaranteed by deployment.
+The site uses plain insurance-service descriptions. Retired planning pages and their downloadable guide are no longer part of the deployed source; historical versions remain in Git. Do not restore retired material without an explicit content review.
 
 The MDX borrower resources were reviewed against SBA SOP 50 10 version 8 on August 26, 2026. Re-review them against version 8.1 before its October 1, 2026 effective date.
 
-## Founder-positioning release
+## Insurance services
 
 The primary introduction uses the existing approved Calendly and email configuration. General introductions establish fit; the site does not expand state insurance authority. The original SBA inquiry remains at `/#qualification`, with its existing state gates and Netlify submission endpoint unchanged.
 

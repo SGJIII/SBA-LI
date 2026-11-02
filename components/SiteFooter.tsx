@@ -14,14 +14,13 @@ export function SiteFooter() {
             <p className="footer-brand">{LEGAL_ENTITY}</p>
           </div>
           <p className="footer-copy">
-            Life insurance and connected planning for founders, families and business owners.
+            Life insurance brokerage services for individuals, families and business owners.
           </p>
         </div>
         <nav aria-label="Footer navigation">
           <Link href="/#expertise">Our focus</Link>
           <Link href="/sba-life-insurance-closing-planner">SBA planner</Link>
           <Link href="/resources">Resources</Link>
-          <Link href="/jv-foundation">JV Foundation</Link>
           <Link href="/about">About</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>

@@ -6,10 +6,10 @@ import { RESOURCE_ENTRIES } from "@/lib/content";
 import { getSiteUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Planning Resources: JV Foundation & Life Insurance",
-  description: "Source-backed guides to charitable joint ventures, family liquidity, life insurance and SBA borrower requirements. Read online or download a guide for your advisers.",
+  title: "Life Insurance Resources",
+  description: "General information about life insurance applications and business-loan coverage requirements.",
   alternates: { canonical: "/resources" },
-  openGraph: { title: "Planning Resources | Shoreline", description: "Charitable joint ventures and practical life insurance guides.", url: "/resources" },
+  openGraph: { title: "Planning Resources | Shoreline", description: "Practical life insurance information.", url: "/resources" },
 };
 
 export default function ResourcesPage() {
@@ -22,7 +22,7 @@ export default function ResourcesPage() {
     url,
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: [{ title: "JV Foundation", href: "/jv-foundation" }, ...RESOURCE_ENTRIES].map((entry, index) => ({
+      itemListElement: RESOURCE_ENTRIES.map((entry, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: entry.title,
@@ -43,11 +43,10 @@ export default function ResourcesPage() {
         </div>
       </div>
       <main className="resource-index">
-        <section className="guide-feature" aria-labelledby="resource-guide-heading"><div><h2 id="resource-guide-heading">JV Foundation</h2><p>Charitable joint ventures, governance, donor lending and insurance, explained through an educational guide with 38 source references and a practical adviser brief.</p></div><div className="guide-actions"><Link className="button-link" href="/jv-foundation/guide">Read the guide</Link><Link className="text-link" href="/jv-foundation">Explore the category</Link></div></section>
         <div className="resource-index-intro">
           <p className="eyebrow">Practical, not promotional</p>
           <h2>SBA life insurance resources.</h2>
-          <p>Each guide is written for a real borrower decision, reviewed against official sources, and updated when the governing guidance changes.</p>
+          <p>These guides provide general background. Confirm current requirements with your lender and insurer.</p>
         </div>
         <div className="resource-list">
           {RESOURCE_ENTRIES.map((resource, index) => (

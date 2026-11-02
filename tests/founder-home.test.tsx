@@ -12,13 +12,12 @@ afterEach(() => {
   delete window.gtag;
 });
 
-describe("Founder positioning", () => {
-  it("leads with broader planning and preserves the SBA inquiry target", () => {
+describe("Insurance services", () => {
+  it("offers basic insurance services and preserves the inquiry target", () => {
     render(<Home />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Life.Liquidity.Legacy.");
-    expect(screen.getByRole("heading", { level: 1 })).not.toHaveTextContent(/insurance/i);
-    expect(screen.getByRole("heading", { name: "Large-case life insurance" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Charitable joint ventures" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Life insurance.Made clear.");
+    expect(screen.getByRole("heading", { name: "Personal life insurance" })).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/joint ventures|premium financing|Swiss-bank|philanthrop/i);
     expect(document.getElementById("qualification")).toHaveTextContent("Existing SBA inquiry");
     expect(document.getElementById("contact")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Build a closing checklist" })).toHaveAttribute("href", "/sba-life-insurance-closing-planner");

@@ -10,21 +10,21 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: "Life Insurance, Liquidity & Legacy | Shoreline", template: "%s | Shoreline" },
-  description: "Insurance-led planning for founders and business owners, including large-case life insurance, liquidity, premium financing and charitable joint ventures.",
+  title: { default: "Life Insurance Brokerage | Shoreline", template: "%s | Shoreline" },
+  description: "Life insurance brokerage services for individuals, families and business owners.",
   applicationName: "Shoreline Brokerage Services",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Shoreline Brokerage Services",
-    title: "Life Insurance, Liquidity & Legacy",
-    description: "Life insurance and coordinated planning for founders, families and business owners.",
+    title: "Life Insurance Brokerage",
+    description: "Life insurance for individuals, families and business owners.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Life Insurance, Liquidity & Legacy",
-    description: "Life insurance and coordinated planning for founders, families and business owners.",
+    title: "Life Insurance Brokerage",
+    description: "Life insurance for individuals, families and business owners.",
   },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }

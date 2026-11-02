@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { WaveGlyph } from "@/components/WaveGlyph";
 
-export const alt = "Shoreline Brokerage Services — SBA life insurance guidance";
+export const alt = "Shoreline Brokerage Services — Life insurance brokerage";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,10 +15,10 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}><span style={{ fontSize: 27 }}>Shoreline</span><span style={{ marginTop: 5, fontSize: 13, letterSpacing: 5, textTransform: "uppercase", color: "#b8c8b8" }}>Brokerage Services</span></div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", maxWidth: 980 }}>
-        <div style={{ marginBottom: 20, color: "#d2b477", fontSize: 16, letterSpacing: 5, textTransform: "uppercase" }}>Life insurance for SBA borrowers</div>
-        <div style={{ fontSize: 70, lineHeight: 1.03, letterSpacing: -3 }}>Keep your SBA closing moving forward.</div>
+        <div style={{ marginBottom: 20, color: "#d2b477", fontSize: 16, letterSpacing: 5, textTransform: "uppercase" }}>Life insurance brokerage</div>
+        <div style={{ fontSize: 70, lineHeight: 1.03, letterSpacing: -3 }}>Life insurance. Made clear.</div>
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", color: "#b8c8b8", fontSize: 17 }}><span>Clear guidance. Responsive follow-through.</span><span>CA · WA · OR</span></div>
+      <div style={{ display: "flex", justifyContent: "space-between", color: "#b8c8b8", fontSize: 17 }}><span>Clear guidance. Responsive follow-through.</span><span>Shoreline Brokerage Services</span></div>
     </div>,
     size,
   );
