@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClosingPlanner } from "@/components/ClosingPlanner";
 import { JsonLd } from "@/components/JsonLd";
-import { SiteHeader } from "@/components/SiteHeader";
 import { getSiteUrl, PRODUCER_NAME } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -43,10 +42,9 @@ export default function ClosingPlannerPage() {
   ];
 
   return (
-    <>
+    <main>
       <JsonLd data={schema} />
       <div className="content-hero planner-hero">
-        <SiteHeader compact />
         <section className="content-hero-inner" aria-labelledby="closing-planner-title">
           <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/resources">Resources</Link><span aria-hidden="true">/</span><span>Closing planner</span></nav>
           <p className="eyebrow">Free Washington borrower tool</p>
@@ -58,7 +56,7 @@ export default function ClosingPlannerPage() {
         </section>
       </div>
 
-      <main className="planner-page">
+      <div className="planner-page">
         <section className="planner-intro" aria-labelledby="planner-intro-title">
           <div><p className="eyebrow">Plan before you transmit</p><h2 id="planner-intro-title">Five details. One practical sequence.</h2></div>
           <div>
@@ -90,7 +88,7 @@ export default function ClosingPlannerPage() {
             <Link href="/how-fast-can-i-get-life-insurance-for-a-business-loan">Timing factors</Link>
           </div>
         </section>
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

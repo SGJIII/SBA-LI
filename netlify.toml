@@ -20,7 +20,7 @@
   NEXT_PUBLIC_ACCEPTING_STATES = "WA"
   NEXT_PUBLIC_REFERRAL_INTAKE_ENABLED = "false"
   NEXT_PUBLIC_CALENDLY_URL = "https://calendly.com/samjohnson"
-  NEXT_PUBLIC_BUSINESS_EMAIL = "samueljoh@gmail.com"
+  NEXT_PUBLIC_BUSINESS_EMAIL = "samuel@shorelinebrokerageservices.com"
   NEXT_PUBLIC_BUSINESS_PHONE = "+1 720-936-3368"
   NEXT_PUBLIC_BUSINESS_ADDRESS = "Vancouver, Washington"
   LEAD_INTAKE_ENABLED = "true"

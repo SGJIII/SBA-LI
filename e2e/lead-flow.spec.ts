@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const requiredRoutes = [
   "/about",
+  "/premium-financing",
   "/resources",
   "/sba-life-insurance-closing-planner",
   "/sba-7a-life-insurance-requirements",
@@ -21,7 +22,7 @@ const requiredRoutes = [
 
 test("preview is noindex, accessible, and submission-disabled", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Life insurance\.\s*Made clear\./ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Life insurance for collectors/ })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.locator('form[name="sba-life-insurance-lead"]')).not.toHaveAttribute("data-netlify");
   const results = await new AxeBuilder({ page }).analyze();
@@ -73,4 +74,25 @@ test("closing planner creates a private checklist", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Start a Washington inquiry" })).toHaveAttribute("href", "/#qualification");
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
+});
+
+test("a collector can reach the comparison and return to contact", async ({ page, isMobile }) => {
+  await page.goto("/");
+  if (isMobile) {
+    await page.getByText("Menu", { exact: true }).click();
+    await page.getByRole("link", {name: "Premium financing", exact: true}).filter({visible:true}).first().click();
+  } else {
+    await page.getByRole("link", { name: "Explore premium financing" }).click();
+  }
+  await expect(page).toHaveURL(/premium-financing$/);
+  await page.getByRole("link", {name:"Compare the options"}).click();
+  await expect(page).toHaveURL(/#example$/);
+  await page.getByText("How will the family repay the loan?").click();
+  await expect(page.getByText(/Identify the repayment source/)).toBeVisible();
+  await expect(page.locator("main form")).toHaveCount(0);
+  const audit = await new AxeBuilder({page}).analyze();
+  expect(audit.violations).toEqual([]);
+  await page.getByRole("link", {name:"Contact Shoreline"}).click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(page.locator('#contact-heading')).toBeVisible();
 });

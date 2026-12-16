@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = { title: "Privacy notice", description: "Privacy notice for the Shoreline Brokerage Services SBA life insurance website.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = { title: "Privacy notice", description: "Privacy notice for the Shoreline Brokerage Services website.", alternates: { canonical: "/privacy" } };
 
 export default function PrivacyPage() {
   return (

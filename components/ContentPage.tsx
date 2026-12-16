@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ContentFrontmatter } from "@/lib/types";
 import { JsonLd } from "./JsonLd";
-import { SiteHeader } from "./SiteHeader";
 import { getSiteUrl, PRODUCER_NAME } from "@/lib/site-config";
 
 export function ContentPage({
@@ -33,10 +32,9 @@ export function ContentPage({
   };
 
   return (
-    <>
+    <main>
       <JsonLd data={[articleSchema, breadcrumbSchema]} />
       <div className="content-hero">
-        <SiteHeader compact />
         <div className="content-hero-inner">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/resources">Resources</Link><span aria-hidden="true">/</span><span>Article</span>
@@ -47,7 +45,7 @@ export function ContentPage({
           <p className="article-byline">Written and reviewed by <Link href="/about">{PRODUCER_NAME}</Link> · Updated {frontmatter.lastReviewed}</p>
         </div>
       </div>
-      <main className="article-shell">
+      <div className="article-shell">
         <article className="article-body">{children}</article>
         <aside className="article-aside">
           <div className="aside-card">
@@ -66,7 +64,7 @@ export function ContentPage({
             <p>Last reviewed {frontmatter.lastReviewed} · {frontmatter.sopVersion}</p>
           </div>
         </aside>
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

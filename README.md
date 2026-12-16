@@ -1,6 +1,6 @@
 # Shoreline Brokerage Services
 
-Next.js App Router site for Shoreline Brokerage Services LLC. The homepage presents personal and business life insurance services and existing coverage review. SBA education, the closing planner and the original Washington intake remain available. Production activation is state-specific; Washington is the first planned accepting state, while California and Oregon remain unavailable until their separate gates are complete.
+Next.js App Router site for Shoreline Brokerage Services LLC. The homepage features life insurance for collectors and links to the conditional, educational comparison at /premium-financing. The illustration plates are first-party SVG paths. Rebuild them offline with `node scripts/engraving.mjs`. No client or institutional names belong in the hypothetical example. SBA education, the closing planner and the original Washington intake remain available. Production activation is state-specific; Washington is the first planned accepting state, while California and Oregon remain unavailable until their separate gates are complete.
 
 ## Local development
 

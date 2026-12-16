@@ -163,7 +163,7 @@ export function QualificationForm({
             <option value="">Select a state</option>
             {US_STATES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
           </select>
-          <p className="field-hint">Shoreline accepts direct inquiries only in states marked available. Washington is the first planned live state.</p>
+          <p className="field-hint">Shoreline accepts direct inquiries only in states marked available. Availability depends on state licensing.</p>
         </div>
       )}
 

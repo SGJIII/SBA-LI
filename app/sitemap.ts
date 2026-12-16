@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "/",
     "/about",
+    "/premium-financing",
     "/resources",
     ...SEO_ROUTES.filter((route) => {
       if (route.endsWith("-california")) return acceptingStates.has("CA");
@@ -20,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return routes.map((route, index) => ({
     url: new URL(route, origin).toString(),
-    lastModified: new Date(["/", "/resources", "/about"].includes(route) ? "2026-11-02T00:00:00.000Z" : "2026-08-28T00:00:00.000Z"),
+    lastModified: new Date(["/", "/resources", "/about", "/premium-financing"].includes(route) ? "2026-12-16T00:00:00.000Z" : "2026-08-28T00:00:00.000Z"),
     changeFrequency: index === 0 || route === "/resources" ? "monthly" : "yearly",
     priority: index === 0 ? 1 : route === "/resources" ? 0.9 : SEO_ROUTES.includes(route as (typeof SEO_ROUTES)[number]) ? 0.8 : 0.5,
   }));

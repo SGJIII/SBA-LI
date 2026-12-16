@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { SiteHeader } from "@/components/SiteHeader";
 import { RESOURCE_ENTRIES } from "@/lib/content";
 import { getSiteUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Life Insurance Resources",
-  description: "General information about life insurance applications and business-loan coverage requirements.",
+  description: "Premium financing for collectors and guides to life insurance for business loans.",
   alternates: { canonical: "/resources" },
   openGraph: { title: "Planning Resources | Shoreline", description: "Practical life insurance information.", url: "/resources" },
 };
@@ -22,7 +21,7 @@ export default function ResourcesPage() {
     url,
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: RESOURCE_ENTRIES.map((entry, index) => ({
+      itemListElement: [{ title: "Using a collection as collateral", href: "/premium-financing" }, ...RESOURCE_ENTRIES].map((entry, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: entry.title,
@@ -32,20 +31,26 @@ export default function ResourcesPage() {
   };
 
   return (
-    <>
+    <main>
       <JsonLd data={schema} />
       <div className="content-hero resource-hero">
-        <SiteHeader compact />
         <div className="content-hero-inner">
           <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>Resources</span></nav>
-          <h1>A more informed conversation.</h1>
-          <p className="content-description">Understand the moving parts, identify the right questions and bring a clearer brief to your advisers.</p>
+          <h1>Life insurance resources</h1>
+          <p className="content-description">Read about financing premiums, or find out what a lender needs before closing a business loan.</p>
         </div>
       </div>
-      <main className="resource-index">
-        <div className="resource-index-intro">
-          <p className="eyebrow">Practical, not promotional</p>
-          <h2>SBA life insurance resources.</h2>
+      <div className="resource-index">
+        <Link href="/premium-financing" className="featured-guide">
+          <div className="gem" aria-hidden="true" />
+          <div><p className="eyebrow">For collectors</p><h2>Using a collection as collateral</h2>
+            <p>Compare two ways to pay for the same policy and see what to ask before pledging art or jewelry.</p>
+            <span className="under">Read the financing guide</span>
+          </div>
+        </Link>
+        <div className="resource-index-intro" id="borrower-guides">
+          <p className="eyebrow">For borrowers</p>
+          <h2>SBA life insurance guides</h2>
           <p>These guides provide general background. Confirm current requirements with your lender and insurer.</p>
         </div>
         <div className="resource-list">
@@ -59,10 +64,10 @@ export default function ResourcesPage() {
           ))}
         </div>
         <section className="download-callout">
-          <div><p className="eyebrow">Take it to the lender</p><h2>A one-page closing checklist.</h2><p>Use the printable checklist to capture the requirement, policy details, assignment steps, and evidence without placing sensitive records in an unsecured channel.</p></div>
+          <div><p className="eyebrow">For your records</p><h2>A one-page closing checklist</h2><p>Print a copy to keep track of the policy, the collateral assignment and proof of coverage.</p></div>
           <a className="button-link" href="/downloads/sba-life-insurance-borrower-checklist.pdf" download>Download the PDF checklist</a>
         </section>
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

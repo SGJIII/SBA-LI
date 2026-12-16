@@ -1,34 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteHeader } from "@/components/SiteHeader";
+import { ReadingLink } from "@/components/ReadingLink";
+import { LEGAL_ENTITY, PRODUCER_NAME } from "@/lib/site-config";
+
 export const metadata: Metadata = {
   title: "About Shoreline Brokerage Services",
-  description: "Life insurance brokerage services with Samuel Johnson.",
+  description: "How Shoreline works with families, business owners and their advisers on life insurance decisions.",
   alternates: { canonical: "/about" },
-  openGraph: { title: "About Shoreline Brokerage Services", description: "Life insurance for individuals, families and business owners.", url: "/about" },
+  openGraph: { title: "About Shoreline Brokerage Services", description: "Life insurance for families, collectors and business owners.", url: "/about" },
 };
+
 export default function AboutPage() {
-  return <>
-    <div className="content-hero"><SiteHeader compact /><div className="content-hero-inner">
-      <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>About</span></nav>
-      <p className="eyebrow">About Shoreline</p><h1>A straightforward approach to life insurance.</h1>
-      <p className="content-description">Information and application support for individuals, families and business owners.</p>
-    </div></div>
-    <main className="about-shell">
-      <section className="about-intro" aria-labelledby="about-shoreline">
-        <div><p className="eyebrow">The brokerage</p><h2 id="about-shoreline">Shoreline Brokerage Services LLC</h2></div>
-        <div><p>Shoreline helps people discuss their life insurance needs, review available policy options and navigate the application process.</p><p>We focus on explaining policy terms, premiums and underwriting requirements so you can make an informed decision.</p></div>
+  return (
+    <main>
+      <div className="content-hero">
+        <div className="content-hero-inner">
+          <p className="eyebrow">About the brokerage</p>
+          <h1>Shoreline Brokerage Services</h1>
+          <p className="content-description">We help families and business owners decide how much life insurance they need and how to pay for it.</p>
+        </div>
+      </div>
+      <section className="wrap split about" id="samuel-g-johnson">
+        <div>
+          <p className="eyebrow">Founder</p>
+          <h2>{PRODUCER_NAME}</h2>
+          <ReadingLink href="/#contact">Arrange a conversation</ReadingLink>
+        </div>
+        <div className="prose">
+          <p>Samuel founded {LEGAL_ENTITY} and is your first point of contact. A useful starting question is what your family would need to pay for in the first year after a death.</p>
+          <p>For a collector, that might mean giving heirs time to keep or sell a painting. For a business owner, it might mean giving a partner the cash to buy the family’s shares.</p>
+          <p>Samuel reviews what existing policies would pay, compares new coverage where appropriate and works with the family’s advisers on questions of cost and timing. If borrowing comes up, he can help compare <Link href="/premium-financing">premium financing</Link> with paying premiums directly.</p>
+        </div>
       </section>
-      <section className="credential-panel" id="samuel-g-johnson" aria-labelledby="about-samuel">
-        <div><p className="eyebrow">Founder</p><h2 id="about-samuel">Samuel G. Johnson</h2></div>
-        <div><p>Samuel is the founder of Shoreline Brokerage Services LLC and the contact for insurance inquiries.</p><p>Services depend on applicable state licensing and carrier authorization. Please confirm availability before submitting an application.</p><p>Washington license references: Shoreline Brokerage Services LLC, <strong>1373256</strong>; Samuel G. Johnson, <strong>1363896</strong>. Current status can be checked through the <a href="https://www.insurance.wa.gov/agent-and-company-lookup-tool" target="_blank" rel="noreferrer">Washington Office of the Insurance Commissioner</a>.</p></div>
+      <section className="band">
+        <div className="wrap split">
+          <h2>Who decides what?</h2>
+          <div className="prose">
+            <p>Shoreline handles the insurance review. The insurer decides whether to issue a policy. A lender makes its own credit decisions. Your attorney and tax adviser handle ownership, trust and tax questions.</p>
+            <p>Services depend on licensing and carrier authorization. Washington license references are 1373256 for the brokerage and 1363896 for the producer. Check current status through the <a href="https://www.insurance.wa.gov/agent-and-company-lookup-tool">Washington Office of the Insurance Commissioner</a>.</p>
+            <Link href="/disclosures">Licensing and disclosures</Link>
+          </div>
+        </div>
       </section>
-      <section className="role-grid" aria-label="What to expect">
-        <article><span>01</span><h2>Your needs</h2><p>Discuss your coverage goals, budget and existing policies.</p></article>
-        <article><span>02</span><h2>Your options</h2><p>Review policy terms and costs. Coverage is subject to the insurer's underwriting and approval.</p></article>
-        <article><span>03</span><h2>Your application</h2><p>Receive help with application steps and insurer requests.</p></article>
-      </section>
-      <section className="review-standard"><p className="eyebrow">Scope of services</p><h2>Insurance brokerage services.</h2><p>Shoreline does not provide legal, tax or investment advice. Educational information does not replace advice from your own qualified professionals or the terms of an insurance policy.</p><div className="inline-links"><Link className="button-link" href="/#contact">Contact us</Link><Link href="/disclosures">Licensing disclosures</Link></div></section>
     </main>
-  </>;
+  );
 }
